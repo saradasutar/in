@@ -90,3 +90,9 @@ Connect the private Apps Script `/exec` URL in `india-config.json`, then test em
 - Refreshed the public offline cache for the new asset. `node leave-window.test.cjs` covers inclusive spans, Saturdays, cross-year windows, duplicate holidays, weekends and invalid inputs. JavaScript syntax and HTML asset/ID references were checked. Local desktop browser preview verified the page, planner calculation for 24–28 December 2026 (five days, two weekend days, one closed weekday, two possible leave days) and admin setup-pending view.
 - The public `india-config.json` still has no backend URL. Admin email verification, calendar publishing and visit counts need the owner's private Apps Script Web app connection. Phone and live Pages acceptance checks remain outstanding.
 
+## v2.1 public holiday subscription
+
+- Added a stable public iCalendar feed containing the 28 already listed compulsory occasions across 2026–27, an annual view, a printable list and a next-listed-holiday indicator. Google Calendar users can subscribe from a computer by pasting the feed URL; refresh timing is controlled by Google. A downloaded `.ics` file is a one-time import.
+- The feed is an independent Bengaluru reference and excludes restricted holidays, the three locally selected 2027 dates and unverified amendments. The generation script checks 14 entries in each supported year and folds UTF-8 iCalendar lines. The annual publication and rollback procedure is in `ANNUAL-CALENDAR-WORKFLOW.md`.
+- The static feed works without the private backend; email OTP, owner calendar uploads and aggregate visit counts still need the Apps Script deployment.
+

@@ -1,6 +1,6 @@
 # India Tools
 
-An independent public dashboard by Sarada Sutar. Version 2.0 has responsive navigation, a Gregorian calendar, a government holiday planner, a government calendar collection, 21 local tools, a Central Government employee toolkit, official resource links and offline-ready PWA support.
+An independent public dashboard by Sarada Sutar. Version 2.1 has responsive navigation, a Gregorian calendar, a government holiday planner, a government calendar collection, 21 local tools, a Central Government employee toolkit, official resource links and offline-ready PWA support.
 
 ## Public tools
 
@@ -9,6 +9,8 @@ Monthly calendar, days between dates, percentage of an amount, age, add/subtract
 The main dashboard includes a compact monthly DoPT calendar for the 14 compulsory holidays applicable to Central Government offices outside Delhi/New Delhi, with month navigation, holiday markers, and a monthly agenda. It currently includes the 2026 and 2027 DoPT schedules. Three additional holidays selected by the State CGEWCC, local restricted holidays and moon-sighting revisions are not inferred; verify the applicable Bengaluru/Karnataka office order. The separate Gregorian calendar remains a date planner. No Odia/festival data is asserted until verified and published.
 
 The **My leave window** planner accepts any inclusive period of up to 366 days within 2026–27. It counts Sundays, Saturdays (unless the visitor says they work Saturdays), listed DoPT compulsory holidays, and the separately listed Bengaluru 2026 closed dates, then estimates possible working days in the period. A holiday falling on a weekend is shown in the event list but counted only once, as a weekend. Restricted holidays and the three locally selected 2027 closed dates are not subtracted. This is a planning aid, not an entitlement or leave approval; verify the office roster, applicable order and sanction. The planner runs locally, without saving the dates.
+
+The public calendar collection now contains a 2026–27 iCalendar feed and annual list based on the 14 listed compulsory occasions in each year. Visitors can copy the public `.ics` URL into Google Calendar's **Other calendars → From URL** on a computer, or download the file for a one-time import. Google's subscription refresh timing is outside this site's control; a downloaded file does not update. The independent feed uses the Bengaluru 2026 Bakrid revision and does not include restricted or additional locally selected holidays. The owner must review revisions and regenerate the feed before publishing. See [ANNUAL-CALENDAR-WORKFLOW.md](ANNUAL-CALENDAR-WORKFLOW.md).
 
 ## Admin and calendars
 
@@ -22,7 +24,7 @@ Set Settings → Pages → Deploy from a branch → `main` → `/(root)` if Page
 
 ## Checks and limitations
 
-Core calculations and mocked backend security flows were checked in earlier versions. Version 2.0 adds a focused leave-window test and local desktop browser checks of the planner and admin login appearance. Phone layout, actual GitHub Pages deployment, Apps Script, OTP delivery, Drive uploads, visit counts and public Google links still require live acceptance testing. See [UPGRADE-STATUS.md](UPGRADE-STATUS.md) for the 100-improvement programme and release status, plus [PUBLIC-DASHBOARD-STRATEGY.md](PUBLIC-DASHBOARD-STRATEGY.md) for the earlier website research and its access limitations.
+Core calculations and mocked backend security flows were checked in earlier versions. Version 2.0 added a focused leave-window test and desktop browser checks of the planner and admin login appearance; its GitHub Pages deployment and live leave calculation were verified. Version 2.1 adds a generated iCalendar feed and annual view, with the generation script checking 14 listed entries per year. Apps Script, OTP delivery, Drive uploads, visit counts and owner-published Google links still require a backend connection and live acceptance testing. See [UPGRADE-STATUS.md](UPGRADE-STATUS.md) for the 100-improvement programme and release status, plus [PUBLIC-DASHBOARD-STRATEGY.md](PUBLIC-DASHBOARD-STRATEGY.md) for the earlier website research and its access limitations.
 
 To roll back a frontend release, revert its GitHub commit; keep the private backend and `india-config.json` as they were. No backend migration is required for the v1.3 public frontend.
 

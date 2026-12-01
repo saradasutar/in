@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const text = fs.readFileSync('central-government-holidays.ics', 'utf8');
+assert(text.endsWith('\r\n'));
+const physical = text.slice(0, -2).split('\r\n');
+for (const line of physical) assert(Buffer.byteLength(line, 'utf8') <= 75, 'iCalendar line exceeds 75 octets');
+const unfolded = physical.join('\r\n').replace(/\r\n /g, '').split('\r\n');
+const entries = unfolded.filter(s => s === 'BEGIN:VEVENT');
+assert.equal(entries.length, 28);
+assert.equal(unfolded.filter(s => s === 'DTSTART;VALUE=DATE:20270815').length, 2);
+assert(unfolded.includes('DTSTART;VALUE=DATE:20260528'));
+assert(unfolded.includes('DTEND;VALUE=DATE:20260529'));
+assert(!unfolded.some(s => s.includes('DTSTART;VALUE=DATE:20260527')));
+assert.equal(unfolded[0], 'BEGIN:VCALENDAR');
+assert.equal(unfolded.at(-1), 'END:VCALENDAR');
+console.log('PASS: 28 date-only events, revised Bengaluru date, duplicate-date occasions and RFC line folding.');

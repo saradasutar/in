@@ -2,7 +2,7 @@
 
 Approval scope: the user requested one coordinated upgrade programme. Routine implementation and reversible fixes are authorised. A new paid service, new account permission or publication of private data is not implied.
 
-Status: CODE = implemented in source (browser QA may remain); PARTIAL = some of the stated work exists; SETUP = code supplied but needs Apps Script deployment and live acceptance; PLAN = not implemented. Nothing marked PLAN should be advertised as available. The v0.8 managed preview stopped before browser QA, so desktop/mobile screenshots are unverified. Mocked backend tests, public-tool edge cases, script syntax and source checks passed. Desktop/mobile visual QA still needs a working preview. No numeric “best website” rating or complete visual audit of 100 websites is claimed.
+Status: CODE = implemented in source (browser QA may remain); PARTIAL = some of the stated work exists; SETUP = code supplied but needs Apps Script deployment and live acceptance; PLAN = not implemented. Nothing marked PLAN should be advertised as available. The v2.0 local desktop preview and live GitHub Pages planner calculation were verified. Phone and broader accessibility testing remain. Mocked backend tests and public-tool edge cases were checked in earlier releases. A private Apps Script deployment is still pending. No numeric “best website” rating or complete visual audit of 100 websites is claimed.
 
 ## 1. Readability and calendar navigation
 1. CODE — Larger-text reading option.
@@ -50,24 +50,24 @@ Status: CODE = implemented in source (browser QA may remain); PARTIAL = some of 
 37. CODE — Welcome section can be compacted and the preference is saved locally.
 38. PARTIAL — Tool and calendar empty states are designed; other modules need review.
 39. PARTIAL — A code-native SVG favicon was created; social sharing image remains.
-40. PLAN — Review desktop, tablet and mobile layout screenshots together.
+40. PARTIAL — Desktop preview checked in v2.0; tablet and mobile review remain.
 
 ## 5. Useful calendar improvements
 41. PLAN — Add source-document and issue-date fields to calendar entries.
 42. PLAN — Separate central, state and office-specific holiday catalogues.
-43. PLAN — Add year and jurisdiction filters.
+43. PARTIAL — Year and jurisdiction filters exist for owner-published backend records; backend deployment remains.
 44. PLAN — Import a reviewed holiday CSV with validation and preview.
-45. PLAN — Distinguish gazetted and restricted holidays.
-46. PLAN — Show upcoming verified holidays and days remaining.
-47. PLAN — Export reviewed holidays as ICS calendar files.
-48. PLAN — Offer printable annual and monthly holiday views.
+45. CODE — Distinguish compulsory, local closed and jurisdiction-labelled restricted references.
+46. CODE — Show the next listed compulsory holiday and days remaining from the existing reference.
+47. CODE — Generate a public 2026–27 compulsory holiday ICS feed; later years need review.
+48. CODE — Print an annual compulsory list and monthly calendar view.
 49. PLAN — Add correction notes and last-verified dates.
-50. PLAN — Add a documented annual update/archive workflow.
+50. CODE — Document annual source review, feed generation, release and rollback in ANNUAL-CALENDAR-WORKFLOW.md.
 
 ## 6. Everyday public tools
 51. CODE — Age calculator with explicit last-day-of-month convention.
 52. CODE — Add/subtract calendar days with date-only arithmetic.
-53. PLAN — Add working-day calculations using chosen verified holidays.
+53. PARTIAL — Leave-window planner counts weekends and listed closed weekdays for 2026–27; office rosters and restricted holidays are excluded.
 54. CODE — Length, mass and temperature converter with labelled results.
 55. CODE — Percentage change for a positive baseline.
 56. CODE — Local text word, character and line counts.
@@ -85,8 +85,8 @@ Status: CODE = implemented in source (browser QA may remain); PARTIAL = some of 
 66. CODE — ?tool= links open individual tools.
 67. PARTIAL — Favourites and recent history can be cleared; appearance reset is separate.
 68. PARTIAL — Privacy/storage explanation is visible in About and preferences; a dedicated help panel remains.
-69. PLAN — Add an installable web-app manifest and icons.
-70. PLAN — Define safe offline caching that never caches admin responses.
+69. PARTIAL — Manifest and SVG favicon exist; install and icon compatibility need phone testing.
+70. CODE — Cache only same-origin public shell assets; admin responses are not cached.
 
 ## 8. Admin reliability and recovery
 71. PLAN — Add an audit log for published changes.
@@ -122,7 +122,7 @@ Status: CODE = implemented in source (browser QA may remain); PARTIAL = some of 
 97. PLAN — Test failure/recovery behaviour on weak mobile connections.
 98. PLAN — Test public PDF and subscription links while signed out.
 99. PLAN — Run live OTP, logout, expiry and protected-endpoint acceptance tests.
-100. PLAN — Publish a release checklist, rollback instructions and honest verification report.
+100. PARTIAL — Annual workflow, status and rollback notes exist; live backend and phone acceptance remain.
 
 ## Order of work
 Finish live setup and acceptance for 11–30 first. Then improve visual consistency and accessibility together; add tools/calendar data only when verified. Every batch should leave the existing public tools working. Performance targets must be measured, not guaranteed in advance. “100 improvements” is a roadmap, not a claim that 100 changes have already shipped.

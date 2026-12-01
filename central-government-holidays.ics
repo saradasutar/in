@@ -1,0 +1,345 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//India Tools//Bengaluru DoPT holiday reference//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:India Tools - DoPT compulsory 2026-27
+X-WR-CALDESC:Independent Bengaluru reference. Confirm your office order and
+  revisions.
+BEGIN:VEVENT
+UID:dopt-20260126-0@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260126
+DTEND;VALUE=DATE:20260127
+SUMMARY:Republic Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260321-1@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260321
+DTEND;VALUE=DATE:20260322
+SUMMARY:Id-ul-Fitr
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260331-2@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260331
+DTEND;VALUE=DATE:20260401
+SUMMARY:Mahavir Jayanti
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260403-3@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:Good Friday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260501-4@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Buddha Purnima
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260528-5@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+SUMMARY:Id-ul-Zuha (Bakrid) — revised for Bengaluru
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260626-6@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+SUMMARY:Muharram
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260815-7@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+SUMMARY:Independence Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20260826-8@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260827
+SUMMARY:Milad-un-Nabi / Id-e-Milad
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20261002-9@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+SUMMARY:Mahatma Gandhi’s Birthday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20261020-10@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:Dussehra (Vijaya Dashami)
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20261108-11@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261109
+SUMMARY:Diwali (Deepavali)
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20261124-12@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:Guru Nanak’s Birthday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20261225-13@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270126-14@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Republic Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270310-15@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Id-ul-Fitr
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270326-16@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Good Friday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270419-17@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Mahavir Jayanti
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270517-18@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Id-ul-Zuha (Bakrid)
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270520-19@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Buddha Purnima
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270616-20@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Muharram
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270815-21@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Independence Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20270815-22@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Milad-un-Nabi / Id-e-Milad
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order. Moon-dependent date may change.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20271002-23@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:Mahatma Gandhi’s Birthday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20271009-24@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Dussehra (Vijaya Dashmi)
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20271029-25@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Diwali (Deepavali)
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20271114-26@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Guru Nanak’s Birthday
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dopt-20271225-27@saradasutar.github.io
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Christmas Day
+DESCRIPTION:India Tools independent Bengaluru Central Government reference.
+  Compulsory list only\; 2026 Bakrid uses the Bengaluru revision. Three add
+ itional locally selected holidays\, restricted holidays and office changes
+  are excluded. Confirm your office order.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
