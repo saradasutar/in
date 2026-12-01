@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),{plan}=require('./leave-window.js');
+const holidays=[{date:'2027-01-01',name:'New Year'},{date:'2027-01-04',name:'Office holiday'}];
+assert.deepEqual(((p)=>[p.span,p.weekends,p.closed,p.leaveDays])(plan('2027-01-01','2027-01-05',holidays)),[5,2,2,1]);
+assert.deepEqual(((p)=>[p.span,p.weekends,p.closed,p.leaveDays])(plan('2027-01-01','2027-01-05',holidays,[],true)),[5,1,2,2]);
+assert.deepEqual(((p)=>[p.span,p.weekends,p.closed,p.leaveDays])(plan('2026-12-31','2027-01-02',holidays)),[3,1,1,1]);
+assert.deepEqual(((p)=>[p.span,p.weekends,p.closed,p.leaveDays])(plan('2026-01-26','2026-01-26',[{date:'2026-01-26',name:'Republic Day'}],[{date:'2026-01-26',name:'Duplicate'}])),[1,0,1,0]);
+assert.equal(plan('2027-08-15','2027-08-15',[{date:'2027-08-15',name:'Weekend holiday'}]).events[0].fallsOnWeekend,true);
+assert.equal(plan('2027-08-15','2027-08-15',[{date:'2027-08-15',name:'Independence Day'},{date:'2027-08-15',name:'Milad'}]).events[0].name,'Independence Day / Milad');
+assert.throws(()=>plan('2027-02-29','2027-03-01',holidays),/valid date/);
+assert.throws(()=>plan('2027-03-01','2027-02-28',holidays),/End date/);
+assert.throws(()=>plan('2026-01-01','2027-12-31',holidays),/366 days/);
+assert.throws(()=>plan('2028-01-01','2028-01-02',holidays),/2026 or 2027/);
+console.log('PASS: inclusive leave window, weekend policy, cross-year, overlap, invalid and out-of-range dates.');

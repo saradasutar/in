@@ -116,9 +116,10 @@ const doptBengaluruRH2026=[
 const doptKarnatakaRH2027=[
  {date:'2027-01-01',name:'New Year’s Day'},{date:'2027-02-15',name:'Madhva Navami'},{date:'2027-03-05',name:'Jamat-ul-Vida'},{date:'2027-04-15',name:'Sri Ramanavami'},{date:'2027-05-10',name:'Ramanujacharya Jayanti'},{date:'2027-05-11',name:'Shankaracharya Jayanti'},{date:'2027-05-20',name:'Buddha Purnima'},{date:'2027-08-13',name:'Varamahalakshmi Vrata'},{date:'2027-08-16',name:'Rig Upakarma'},{date:'2027-08-17',name:'Yajur Upakarma'},{date:'2027-08-24',name:'Krishna Janmashtami'},{date:'2027-09-03',name:'Swarna Gowri Vrata'},{date:'2027-09-08',name:'Nativity Feast / Kanyamariamma Jayanti'},{date:'2027-09-14',name:'Ananthapadmanabha Vrata'},{date:'2027-09-15',name:'Brahmashri Narayana Guru Jayanti'},{date:'2027-09-17',name:'Vishwakarma Jayanti'},{date:'2027-10-18',name:'Tula Sankramana Punya Kala'},{date:'2027-12-13',name:'Huttari Festival'},{date:'2027-12-24',name:'Christmas Eve'}
 ];
-let doptYear=new Date().getFullYear(),doptMonth=new Date().getMonth(),doptSelected='';
+let doptYear=new Date().getFullYear(),doptMonth=new Date().getMonth(),doptSelected='',doptRange=null;
 if(doptYear<2026||doptYear>2027){doptYear=2026;doptMonth=0;}
 const doptDateKey=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+for(let m=0;m<12;m++){const option=document.createElement('option');option.value=m;option.textContent=new Date(2026,m,1).toLocaleDateString('en-IN',{month:'short'});$('doptJumpMonth').append(option);}
 const doptByDate=date=>doptHolidays.filter(h=>h.date===date);
 let doptSavedRH=readStore('india-dopt-rh-shortlist',[]);
 if(!Array.isArray(doptSavedRH))doptSavedRH=[];
@@ -130,6 +131,7 @@ function toggleDoptRH(date){const index=doptSavedRH.indexOf(date);if(index>=0)do
 function renderDoptCalendar(){
  const first=new Date(doptYear,doptMonth,1),days=new Date(doptYear,doptMonth+1,0).getDate(),grid=$('doptMonthGrid');
  $('doptMonthLabel').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ $('doptJumpMonth').value=String(doptMonth);$('doptJumpYear').value=String(doptYear);
  grid.replaceChildren();
  for(const [short,long] of [['Su','Sunday'],['Mo','Monday'],['Tu','Tuesday'],['We','Wednesday'],['Th','Thursday'],['Fr','Friday'],['Sa','Saturday']]){const w=document.createElement('span');w.className='dopt-weekday';w.textContent=short;w.setAttribute('aria-label',long);grid.append(w);}
  for(let i=0;i<first.getDay();i++){const blank=document.createElement('span');blank.className='dopt-day-blank';blank.setAttribute('aria-hidden','true');grid.append(blank);}
@@ -142,6 +144,7 @@ function renderDoptCalendar(){
   if(events.some(e=>e.kind==='bengaluru-rh'||e.kind==='karnataka-rh'||e.kind==='delhi-rh'))b.classList.add('is-restricted');
   if(key===today)b.classList.add('is-today');
   if(key===doptSelected)b.classList.add('is-selected');
+  if(doptRange&&key>=doptRange.start&&key<=doptRange.end)b.classList.add('is-leave-range');
   b.setAttribute('aria-label',date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(events.length?': '+events.map(e=>e.name).join(', '):''));
   if(events.length)b.title=events.map(e=>e.name).join(' · ');
   b.onclick=()=>{doptSelected=key;renderDoptCalendar();showDoptDate(key);};
@@ -174,9 +177,31 @@ function showDoptDate(key){
 [doptShowCG,doptShowKarnataka,doptShowDelhiRH].forEach(el=>el.onchange=()=>{renderDoptCalendar();if(doptSelected)showDoptDate(doptSelected);});
 $('doptPrev').onclick=()=>{if(doptYear===2026&&doptMonth===0)return;const d=new Date(doptYear,doptMonth-1,1);doptYear=d.getFullYear();doptMonth=d.getMonth();doptSelected='';renderDoptCalendar();};
 $('doptNext').onclick=()=>{if(doptYear===2027&&doptMonth===11)return;const d=new Date(doptYear,doptMonth+1,1);doptYear=d.getFullYear();doptMonth=d.getMonth();doptSelected='';renderDoptCalendar();};
+for(const id of ['doptJumpMonth','doptJumpYear'])$(id).onchange=()=>{doptMonth=Number($('doptJumpMonth').value);doptYear=Number($('doptJumpYear').value);doptSelected='';renderDoptCalendar();};
+$('doptToday').onclick=()=>{const now=new Date();if(now.getFullYear()<2026||now.getFullYear()>2027)return;doptYear=now.getFullYear();doptMonth=now.getMonth();doptSelected=localISO(now);renderDoptCalendar();};
+$('doptToday').hidden=new Date().getFullYear()<2026||new Date().getFullYear()>2027;
 $('doptPrint').onclick=()=>{document.body.classList.add('print-dopt');window.print();};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-dopt'));
 renderDoptCalendar();
+
+// Leave-window preview: local, date-only arithmetic; no personal data is stored.
+const leaveStart=$('leaveStart'),leaveEnd=$('leaveEnd');
+const leaveDefault=(today>='2026-01-01'&&today<='2027-12-31')?today:'2027-01-01';
+leaveStart.value=leaveDefault;
+leaveEnd.value=Core.shift(leaveDefault,3)>'2027-12-31'?'2027-12-31':Core.shift(leaveDefault,3);
+function clearLeaveResult(){doptRange=null;$('leaveResult').hidden=true;$('leaveError').textContent='';renderDoptCalendar();}
+[leaveStart,leaveEnd,$('leaveSaturdayWorking')].forEach(el=>el.addEventListener('change',clearLeaveResult));
+$('leaveForm').onsubmit=e=>{
+ e.preventDefault();$('leaveError').textContent='';$('leaveResult').hidden=true;
+ try{
+  const p=window.IndiaLeaveWindow.plan(leaveStart.value,leaveEnd.value,doptHolidays,doptBengaluruClosed2026,$('leaveSaturdayWorking').checked);
+  for(const [id,value] of [['leaveTotal',p.span],['leaveWeekend',p.weekends],['leaveClosed',p.closed],['leaveNeeded',p.leaveDays]])$(id).textContent=number(value);
+  $('leaveSummary').textContent=p.leaveDays+' possible working '+(p.leaveDays===1?'day':'days')+' in this '+p.span+'-day period. Restricted holidays are not subtracted.';
+  const list=$('leaveEvents');list.replaceChildren();
+  if(p.events.length){const h=document.createElement('h3');h.textContent='Listed holidays in this window';list.append(h);for(const holiday of p.events){const row=document.createElement('p');row.textContent=new Date(holiday.date+'T00:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})+' · '+holiday.name+' ('+holiday.kind+(holiday.fallsOnWeekend?', weekend':'')+')';list.append(row);}}
+  doptRange={start:leaveStart.value,end:leaveEnd.value};doptYear=Number(leaveStart.value.slice(0,4));doptMonth=Number(leaveStart.value.slice(5,7))-1;renderDoptCalendar();$('leaveResult').hidden=false;
+ }catch(error){doptRange=null;$('leaveError').textContent=error.message;renderDoptCalendar();}
+};
 
 // Date-only calendar rendering. Local dates are used for the current-day marker.
 let year=new Date().getFullYear(),month=new Date().getMonth();
@@ -215,3 +240,4 @@ const requestedTool=new URLSearchParams(location.search).get('tool');if(ids.has(
 if('serviceWorker' in navigator && location.protocol==='https:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}),{once:true});
 }
+

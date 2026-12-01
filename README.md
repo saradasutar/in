@@ -1,12 +1,14 @@
 # India Tools
 
-An independent public dashboard by Sarada Sutar. Version 1.9 has responsive navigation, a Gregorian calendar, a government calendar collection, 21 local tools, a Central Government employee toolkit, official government resource links and offline-ready PWA support.
+An independent public dashboard by Sarada Sutar. Version 2.0 has responsive navigation, a Gregorian calendar, a government holiday planner, a government calendar collection, 21 local tools, a Central Government employee toolkit, official resource links and offline-ready PWA support.
 
 ## Public tools
 
 Monthly calendar, days between dates, percentage of an amount, age, add/subtract days, length/mass/temperature conversion, percentage change, text studio, Indian/international number formatting, countdown, GST, EMI, simple interest, salary, basic pension, 7th CPC promotion/MACP fixation, HRA, transport allowance, retirement gratuity, retirement leave encashment and pension commutation. Search by name or common terms; filter by category; star favourites; revisit recent tools; press `/` to focus search; share `?tool=age` or `?month=2026-11`. Dark theme, larger text, stronger contrast, reduced motion and a compact welcome are browser preferences. Calculator inputs stay in the page; favourites, recent names and appearance settings are stored on that browser only.
 
 The main dashboard includes a compact monthly DoPT calendar for the 14 compulsory holidays applicable to Central Government offices outside Delhi/New Delhi, with month navigation, holiday markers, and a monthly agenda. It currently includes the 2026 and 2027 DoPT schedules. Three additional holidays selected by the State CGEWCC, local restricted holidays and moon-sighting revisions are not inferred; verify the applicable Bengaluru/Karnataka office order. The separate Gregorian calendar remains a date planner. No Odia/festival data is asserted until verified and published.
+
+The **My leave window** planner accepts any inclusive period of up to 366 days within 2026–27. It counts Sundays, Saturdays (unless the visitor says they work Saturdays), listed DoPT compulsory holidays, and the separately listed Bengaluru 2026 closed dates, then estimates possible working days in the period. A holiday falling on a weekend is shown in the event list but counted only once, as a weekend. Restricted holidays and the three locally selected 2027 closed dates are not subtracted. This is a planning aid, not an entitlement or leave approval; verify the office roster, applicable order and sanction. The planner runs locally, without saving the dates.
 
 ## Admin and calendars
 
@@ -20,7 +22,7 @@ Set Settings → Pages → Deploy from a branch → `main` → `/(root)` if Page
 
 ## Checks and limitations
 
-Core calculations and mocked backend security flows are checked locally; source assets, HTML IDs and JavaScript syntax are checked. The v0.8 browser preview stopped before desktop/mobile inspection. Actual Apps Script deployment, OTP delivery, Drive uploads, visit counts and public Google links require a deployed backend and live acceptance test. See [UPGRADE-STATUS.md](UPGRADE-STATUS.md) for the 100-improvement programme and release status, plus [PUBLIC-DASHBOARD-STRATEGY.md](PUBLIC-DASHBOARD-STRATEGY.md) for the earlier website research and its access limitations.
+Core calculations and mocked backend security flows were checked in earlier versions. Version 2.0 adds a focused leave-window test and local desktop browser checks of the planner and admin login appearance. Phone layout, actual GitHub Pages deployment, Apps Script, OTP delivery, Drive uploads, visit counts and public Google links still require live acceptance testing. See [UPGRADE-STATUS.md](UPGRADE-STATUS.md) for the 100-improvement programme and release status, plus [PUBLIC-DASHBOARD-STRATEGY.md](PUBLIC-DASHBOARD-STRATEGY.md) for the earlier website research and its access limitations.
 
 To roll back a frontend release, revert its GitHub commit; keep the private backend and `india-config.json` as they were. No backend migration is required for the v1.3 public frontend.
 
@@ -77,3 +79,4 @@ Source links:
 - ICAR-NIVEDI Bengaluru 2026 office holiday list: https://nivedi.res.in/holidays.php
 - CGEWCC Karnataka Bakrid revision circular: https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf
 - Karnataka 2027 State RH report (notification dated 20/21 November 2026): https://m.daijiworld.com/news/newsDisplay?newsID=1335984
+

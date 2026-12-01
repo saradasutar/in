@@ -81,3 +81,12 @@ Connect the private Apps Script `/exec` URL in `india-config.json`, then test em
 - Added 19 Karnataka State restricted-holiday dates for 2027 as a separately labelled State Government reference, not a Central Government office entitlement.
 - Separated Bengaluru Central Government, Karnataka State, and Delhi DoPT reference toggles; only the Bengaluru RH toggle is enabled by default.
 - Added source links and refreshed PWA cache to v1.9.
+
+## v2.0 planning and publishing experience
+
+- Added quick links to the government holiday calendar, leave planner and tool catalogue on the welcome panel. A month/year jump and Today button make the DoPT calendar easier to navigate. Source controls and notes remain available in a compact disclosure beneath the calendar.
+- Added an inclusive 2026–27 leave-window planner with editable Saturday working status, separate weekend and listed closed-weekday counts, holiday names and date highlighting. The estimate excludes restricted holidays and unverified 2027 Bengaluru local selections; it does not determine entitlement or submit leave. Date inputs remain in the browser only.
+- Improved text size and spacing in the holiday calendar and the mobile tool list; the admin login and publishing desk have a cleaner hierarchy, quick section navigation, search/filter for calendar records, notice preview, published-calendar count and unsaved editor protection.
+- Refreshed the public offline cache for the new asset. `node leave-window.test.cjs` covers inclusive spans, Saturdays, cross-year windows, duplicate holidays, weekends and invalid inputs. JavaScript syntax and HTML asset/ID references were checked. Local desktop browser preview verified the page, planner calculation for 24–28 December 2026 (five days, two weekend days, one closed weekday, two possible leave days) and admin setup-pending view.
+- The public `india-config.json` still has no backend URL. Admin email verification, calendar publishing and visit counts need the owner's private Apps Script Web app connection. Phone and live Pages acceptance checks remain outstanding.
+
