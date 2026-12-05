@@ -96,3 +96,10 @@ Connect the private Apps Script `/exec` URL in `india-config.json`, then test em
 - The feed is an independent Bengaluru reference and excludes restricted holidays, the three locally selected 2027 dates and unverified amendments. The generation script checks 14 entries in each supported year and folds UTF-8 iCalendar lines. The annual publication and rollback procedure is in `ANNUAL-CALENDAR-WORKFLOW.md`.
 - The static feed works without the private backend; email OTP, owner calendar uploads and aggregate visit counts still need the Apps Script deployment.
 
+
+## v2.2 dedicated Govt Calendar page and admin backup
+
+- `govt-calendar.html` is a full public Govt Calendar tab linked from the desktop navigation and dashboard collection. It has an annual 2026–27 searchable holiday view, printable year, feed subscription copy/download, and a place for owner-published yearly PDF calendars with year and jurisdiction filters. PDF previews are offered for Drive file links or direct PDFs, with an open-in-new-tab fallback.
+- `holiday-reference.json` is generated from the same reviewed 28 entries as the iCalendar feed by `node build-holiday-feed.cjs`; this is an independent Bengaluru compulsory-holiday reference, not the full official order.
+- Admin settings backup exports only public notice settings and calendar links, and validates imported JSON before applying it to an unpublished draft. It does not contain OTPs, session tokens, visit counts, or PDF bytes.
+- PDF publishing, visit figures, and email login require the private Apps Script web app URL in `india-config.json`. That URL is still blank. No owner PDF is listed until a verified final file is uploaded and published.

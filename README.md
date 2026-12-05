@@ -82,3 +82,7 @@ Source links:
 - CGEWCC Karnataka Bakrid revision circular: https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf
 - Karnataka 2027 State RH report (notification dated 20/21 November 2026): https://m.daijiworld.com/news/newsDisplay?newsID=1335984
 
+
+### Govt Calendar page (v2.2)
+
+Open `govt-calendar.html` from the main dashboard's left navigation. It shows the 2026–27 Bengaluru Central Government compulsory reference, a Google Calendar subscription URL, and a future home for verified annual PDFs published through Admin. The Admin settings backup can export and review notice/calendar-link drafts. The private Apps Script backend must be deployed and configured in `india-config.json` before PDF publication, email verification or visit counts work.

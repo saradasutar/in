@@ -30,4 +30,5 @@ for (const [index, holiday] of holidays.entries()) {
 }
 lines.push('END:VCALENDAR');
 fs.writeFileSync(path.join(__dirname, 'central-government-holidays.ics'), lines.map(fold).join('\r\n') + '\r\n');
-console.log('Generated 28 events from the dashboard holiday list.');
+fs.writeFileSync(path.join(__dirname, 'holiday-reference.json'), JSON.stringify({years:[2026,2027],scope:'Independent Bengaluru reference to DoPT compulsory holidays. Office orders and amendments prevail.',holidays:holidays.map(h=>({date:h.date,name:h.name,moon:!!h.moon}))},null,2)+'\n');
+console.log('Generated 28 events and the public annual reference from the dashboard holiday list.');

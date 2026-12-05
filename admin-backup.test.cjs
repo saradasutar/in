@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{make,validate}=require('./admin-backup.js');
+const notice={enabled:true,label:'Notice',text:'Hello',link:'',speed:'normal'};
+const calendars=[{id:'year2027',year:2027,title:'Compulsory holidays',jurisdiction:'Bengaluru reference',pdf:'https://example.com/calendar.pdf',google:''}];
+const backup=make(notice,calendars);assert.deepEqual(validate(JSON.parse(JSON.stringify(backup))).calendars,calendars);
+assert(!JSON.stringify(backup).includes('token'));assert(!JSON.stringify(backup).includes('visits'));
+assert.throws(()=>validate({...backup,format:'another-project'}),/not an India Tools/);
+assert.throws(()=>validate({...backup,notice:{...notice,link:'javascript:alert(1)'}}),/HTTPS/);
+assert.throws(()=>validate({...backup,calendars:[...calendars,{...calendars[0]}]}),/duplicate/);
+assert.throws(()=>validate({...backup,calendars:[{...calendars[0],google:'https://evil.example/calendar.ics'}]}),/calendar.google.com/);
+assert.throws(()=>validate({...backup,calendars:[{...calendars[0],pdf:''}]}),/at least one link/);
+console.log('PASS: settings backup schema, URL checks, duplicate IDs, link requirement, and private-data exclusion.');

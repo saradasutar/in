@@ -1,0 +1,149 @@
+{
+  "years": [
+    2026,
+    2027
+  ],
+  "scope": "Independent Bengaluru reference to DoPT compulsory holidays. Office orders and amendments prevail.",
+  "holidays": [
+    {
+      "date": "2026-01-26",
+      "name": "Republic Day",
+      "moon": false
+    },
+    {
+      "date": "2026-03-21",
+      "name": "Id-ul-Fitr",
+      "moon": true
+    },
+    {
+      "date": "2026-03-31",
+      "name": "Mahavir Jayanti",
+      "moon": false
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Good Friday",
+      "moon": false
+    },
+    {
+      "date": "2026-05-01",
+      "name": "Buddha Purnima",
+      "moon": false
+    },
+    {
+      "date": "2026-05-28",
+      "name": "Id-ul-Zuha (Bakrid) — revised for Bengaluru",
+      "moon": true
+    },
+    {
+      "date": "2026-06-26",
+      "name": "Muharram",
+      "moon": true
+    },
+    {
+      "date": "2026-08-15",
+      "name": "Independence Day",
+      "moon": false
+    },
+    {
+      "date": "2026-08-26",
+      "name": "Milad-un-Nabi / Id-e-Milad",
+      "moon": true
+    },
+    {
+      "date": "2026-10-02",
+      "name": "Mahatma Gandhi’s Birthday",
+      "moon": false
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Dussehra (Vijaya Dashami)",
+      "moon": false
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Diwali (Deepavali)",
+      "moon": false
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Guru Nanak’s Birthday",
+      "moon": false
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "moon": false
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "moon": false
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Id-ul-Fitr",
+      "moon": true
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "moon": false
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Mahavir Jayanti",
+      "moon": false
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Id-ul-Zuha (Bakrid)",
+      "moon": true
+    },
+    {
+      "date": "2027-05-20",
+      "name": "Buddha Purnima",
+      "moon": false
+    },
+    {
+      "date": "2027-06-16",
+      "name": "Muharram",
+      "moon": true
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day",
+      "moon": false
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Milad-un-Nabi / Id-e-Milad",
+      "moon": true
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi’s Birthday",
+      "moon": false
+    },
+    {
+      "date": "2027-10-09",
+      "name": "Dussehra (Vijaya Dashmi)",
+      "moon": false
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali (Deepavali)",
+      "moon": false
+    },
+    {
+      "date": "2027-11-14",
+      "name": "Guru Nanak’s Birthday",
+      "moon": false
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day",
+      "moon": false
+    }
+  ]
+}

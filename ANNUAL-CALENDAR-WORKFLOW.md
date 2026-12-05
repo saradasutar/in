@@ -11,3 +11,12 @@ India Tools is an independent reference, not an issuing authority. The static pu
 The stable public feed URL is `https://saradasutar.github.io/india/central-government-holidays.ics`. On a computer, visitors can add it in Google Calendar → Other calendars → From URL. Google's refresh schedule is not controlled by India Tools. The Download iCal action is a one-time import, not a subscription. For a fully managed Google Calendar, the owner must create a separate public calendar, curate its events, and publish its public link through admin.
 
 Rollback: revert the GitHub release commit. If a date was wrong, publish a corrected source array and regenerated feed with the same event UIDs, then disclose the correction in this file. Older imports do not update automatically.
+
+### Display on the dedicated Govt Calendar tab
+
+1. Review the final PDF and confirm year, jurisdiction, issuing authority and public sharing rights.
+2. In Admin, add the year, title, jurisdiction and public PDF URL (or upload a PDF of up to 5 MB through the Apps Script backend). Add a public Google Calendar share link or `calendar.google.com` iCal URL only if the events have been separately created and made public.
+3. Add to draft, then choose **Publish notice & calendar changes**. Confirm the calendar card appears on `govt-calendar.html` and test its PDF and Google link in a private browser window.
+4. Export a settings backup after each annual update. The backup contains links and labels, not the PDF file, so retain the original PDF separately.
+
+The dedicated tab's static annual reference is generated with `node build-holiday-feed.cjs` after reviewing changes to the 2026–27 holiday array. For later years, add a verified new source and extend the feed builder and page; do not reuse an old year by changing its label.
