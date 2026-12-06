@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · India Tools</title>
+<script>
+(function () {
+  var path = window.location.pathname;
+  if (!/^\/in\//i.test(path)) return;
+  var name = path.slice(4).toLowerCase();
+  // Documentation has capitalised filenames; public HTML and assets use lowercase.
+  var documents = {
+    'readme.md': 'README.md',
+    'upgrade-status.md': 'UPGRADE-STATUS.md',
+    '100-upgrade-roadmap.md': '100-UPGRADE-ROADMAP.md',
+    'annual-calendar-workflow.md': 'ANNUAL-CALENDAR-WORKFLOW.md',
+    'central-govt-calculator-notes.md': 'CENTRAL-GOVT-CALCULATOR-NOTES.md',
+    'public-dashboard-strategy.md': 'PUBLIC-DASHBOARD-STRATEGY.md',
+    'validation.md': 'VALIDATION.md'
+  };
+  var canonical = '/in/' + (documents[name] || name);
+  if (canonical !== path) {
+    window.location.replace(window.location.origin + canonical + window.location.search + window.location.hash);
+  }
+})();
+</script></head><body><main style="font:16px system-ui;max-width:640px;margin:3rem auto;padding:1rem"><h1>Page not found</h1><p>Check the address or open the dashboard.</p><p><a href="/in/">Open India Tools</a> · <a href="/in/govt-calendar.html">Govt Calendar</a></p></main></body></html>
