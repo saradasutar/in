@@ -1,4 +1,4 @@
-/* India Tools v0.8 — public interface, no private credentials. */
+/* Sarada Sutar — public dashboard. */
 'use strict';
 const $ = id => document.getElementById(id), Core = window.IndiaTools;
 const icons = {
@@ -226,9 +226,10 @@ $('shareMonth').onclick=()=>{const u=new URL(location.href);u.searchParams.delet
 $('headerDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 document.querySelectorAll('.sidebar nav a').forEach(link=>link.onclick=()=>{document.querySelectorAll('.sidebar nav a').forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current');});link.classList.add('active');link.setAttribute('aria-current','location');});
 // Public notice preview. Authentication and publishing remain in the admin backend.
-const noticeDefaults={enabled:true,label:'Notice',text:'Welcome to India Tools — useful calendars and everyday tools, free for everyone.',link:'',speed:'normal'};
+const legacyWelcomeNotice = 'Welcome to India Tools — useful calendars and everyday tools, free for everyone.';
+const noticeDefaults={enabled:true,label:'Notice',text:'Welcome — explore free calendars, calculators and everyday tools by Sarada Sutar.',link:'',speed:'normal'};
 let publishedNotice={...noticeDefaults};
-function cleanNotice(v){if(!v||typeof v!=='object')throw Error('Invalid notice settings');const link=String(v.link||'').trim();if(link){const u=new URL(link);if(u.protocol!=='https:'||u.username||u.password)throw Error('Use an HTTPS link without credentials.');}return {enabled:v.enabled===true,label:['Notice','Quote of the day','Announcement'].includes(v.label)?v.label:'Notice',text:String(v.text||'').slice(0,1000),link,speed:['slow','normal','fast'].includes(v.speed)?v.speed:'normal'};}
+function cleanNotice(v){if(!v||typeof v!=='object')throw Error('Invalid notice settings');const link=String(v.link||'').trim();if(link){const u=new URL(link);if(u.protocol!=='https:'||u.username||u.password)throw Error('Use an HTTPS link without credentials.');}return {enabled:v.enabled===true,label:['Notice','Quote of the day','Announcement'].includes(v.label)?v.label:'Notice',text:v.text===legacyWelcomeNotice?noticeDefaults.text:String(v.text||'').slice(0,1000),link,speed:['slow','normal','fast'].includes(v.speed)?v.speed:'normal'};}
 function showNotice(c){$('noticeBoard').hidden=!c.enabled||!c.text.trim();$('noticeLabel').textContent=c.label;$('noticeTrack').replaceChildren();const el=document.createElement(c.link?'a':'span');el.textContent=c.text;if(c.link){el.href=c.link;el.target='_blank';el.rel='noopener noreferrer';}$('noticeTrack').append(el);$('noticeTrack').style.setProperty('--notice-duration',({slow:45,normal:28,fast:16})[c.speed]+'s');}
 function fillNotice(c){$('noticeEnabled').checked=c.enabled;$('noticeKind').value=c.label;$('noticeText').value=c.text;$('noticeLink').value=c.link;$('noticeSpeed').value=c.speed;}
 function readNotice(){if(!$('noticeForm').reportValidity())throw Error('Complete the highlighted fields.');return cleanNotice({enabled:$('noticeEnabled').checked,label:$('noticeKind').value,text:$('noticeText').value,link:$('noticeLink').value,speed:$('noticeSpeed').value});}

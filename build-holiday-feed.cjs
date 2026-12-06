@@ -19,14 +19,14 @@ function fold(line) {
 }
 function nextDay(date) { const d = new Date(date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10).replaceAll('-', ''); }
 const lines = [
- 'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//India Tools//Bengaluru DoPT holiday reference//EN',
- 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:India Tools - DoPT compulsory 2026-27',
+ 'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarada Sutar//Bengaluru DoPT holiday reference//EN',
+ 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Sarada Sutar - DoPT compulsory 2026-27',
  'X-WR-CALDESC:Independent Bengaluru reference. Confirm your office order and revisions.'
 ];
 for (const [index, holiday] of holidays.entries()) {
  const key = holiday.date.replaceAll('-', '');
  if (!/^202[67]\d{4}$/.test(key) || !holiday.name) throw Error('Invalid holiday entry: ' + index);
- lines.push('BEGIN:VEVENT', `UID:dopt-${key}-${index}@saradasutar.github.io`, 'DTSTAMP:20261201T000000Z', `DTSTART;VALUE=DATE:${key}`, `DTEND;VALUE=DATE:${nextDay(holiday.date)}`, `SUMMARY:${escape(holiday.name)}`, `DESCRIPTION:${escape('India Tools independent Bengaluru Central Government reference. Compulsory list only; 2026 Bakrid uses the Bengaluru revision. Three additional locally selected holidays, restricted holidays and office changes are excluded. Confirm your office order.' + (holiday.moon ? ' Moon-dependent date may change.' : ''))}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+ lines.push('BEGIN:VEVENT', `UID:dopt-${key}-${index}@saradasutar.github.io`, 'DTSTAMP:20261201T000000Z', `DTSTART;VALUE=DATE:${key}`, `DTEND;VALUE=DATE:${nextDay(holiday.date)}`, `SUMMARY:${escape(holiday.name)}`, `DESCRIPTION:${escape('Independent Bengaluru Central Government reference by Sarada Sutar. Compulsory list only; 2026 Bakrid uses the Bengaluru revision. Three additional locally selected holidays, restricted holidays and office changes are excluded. Confirm your office order.' + (holiday.moon ? ' Moon-dependent date may change.' : ''))}`, 'TRANSP:TRANSPARENT', 'END:VEVENT');
 }
 lines.push('END:VCALENDAR');
 fs.writeFileSync(path.join(__dirname, 'central-government-holidays.ics'), lines.map(fold).join('\r\n') + '\r\n');
