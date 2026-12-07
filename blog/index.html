@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c88">
+  <meta name="description" content="Read articles, browse photos and follow website updates from Sarada Sutar.">
+  <link rel="canonical" href="https://saradasutar.github.io/in/blog/">
+  <link rel="icon" href="../favicon.svg?v=2.3" type="image/svg+xml">
+  <link rel="stylesheet" href="../govt-calendar.css?v=2.3">
+  <link rel="stylesheet" href="./blog.css?v=1">
+  <script src="./blog-ui.js?v=1" defer></script>
+  <script src="./blog.js?v=1" defer></script>
+  <title>Blog &amp; Photos · Sarada Sutar</title>
+</head>
+<body>
+  <a class="skip-link" href="#blogMain">Skip to blog</a>
+  <aside class="side-nav" aria-label="Site navigation">
+    <a class="site-brand" href="../"><span aria-hidden="true">SS</span>Sarada Sutar</a>
+    <nav>
+      <a href="../">Overview</a>
+      <a href="../#tools">All tools</a>
+      <a href="../govt-calendar.html">Govt Calendar</a>
+      <a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
+    </nav>
+    <div class="side-foot"><a href="../admin.html#blogPanel">Admin login</a></div>
+  </aside>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="blog-home" href="../">Sarada Sutar</a>
+      <div class="toplinks"><a href="../govt-calendar.html">Govt Calendar</a></div>
+    </header>
+    <main id="blogMain" class="blog-main" tabindex="-1">
+      <div id="blogArchive">
+        <section class="blog-hero" aria-labelledby="blogTitle">
+          <h1 id="blogTitle">Blog &amp; Photos</h1>
+          <p>Articles, photographs and website updates by Sarada Sutar.</p>
+        </section>
+        <div class="blog-filters" role="group" aria-label="Filter posts">
+          <button type="button" data-category="" aria-pressed="true">All posts</button>
+          <button type="button" data-category="Articles" aria-pressed="false">Articles</button>
+          <button type="button" data-category="Photos" aria-pressed="false">Photos</button>
+          <button type="button" data-category="Site Updates" aria-pressed="false">Site updates</button>
+        </div>
+        <div id="blogList" class="blog-grid"></div>
+        <button type="button" id="blogMore" class="blog-button" hidden>Load more</button>
+      </div>
+      <div id="blogReader" hidden>
+        <a class="blog-back" href="./">← All posts</a>
+        <article class="blog-article" id="blogPost"></article>
+        <div id="blogShare" class="blog-share" hidden>
+          <button type="button" id="blogCopy" class="blog-button">Copy post link</button>
+          <span id="blogCopyStatus" role="status"></span>
+        </div>
+      </div>
+      <p class="blog-status" id="blogStatus" role="status">Loading posts…</p>
+      <button type="button" id="blogRetry" class="blog-button" hidden>Try again</button>
+      <noscript><p>Enable JavaScript to read the blog.</p></noscript>
+    </main>
+    <footer class="blog-footer"><span>Sarada Sutar</span><a href="../admin.html#blogPanel">Admin login</a></footer>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="../">Overview</a><a href="../#tools">Tools</a><a href="../govt-calendar.html">Govt Calendar</a><a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
+  </nav>
+</body>
+</html>
