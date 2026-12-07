@@ -5,8 +5,8 @@
   <meta name="description" content="Free calendars by Sarada Sutar, date calculators, GST and loan EMI calculators, number tools and text utilities for everyday life. No public account needed.">
   <meta property="og:title" content="Sarada Sutar · Everyday, made easier."><meta property="og:description" content="Your everyday toolkit: calendars, calculations and useful little shortcuts. Free to use."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/in/"><meta name="twitter:card" content="summary">
   <title>Sarada Sutar · Everyday, made easier.</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=2.3">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard.js?v=2.3" defer></script>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=2.4">
+  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard.js?v=2.4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,19 @@
   <div class="top-title"><span class="desktop-title">Your daily dashboard</span><span class="mobile-brand">Sarada Sutar</span><small>A little clarity for your everyday.</small></div>
   <div class="top-actions"><time id="headerDate"></time><button id="themeToggle" class="icon-button theme-button" type="button" aria-label="Use dark theme" aria-pressed="false"><i data-icon="moon"></i><span id="themeLabel">Dark mode</span></button></div>
 </header>
-<section class="notice-board" id="noticeBoard" aria-label="Notice board" hidden><strong class="notice-label"><i data-icon="bell"></i><span id="noticeLabel">Notice</span></strong><div class="notice-window"><div class="notice-track" id="noticeTrack"></div></div><button id="noticePause" type="button" aria-pressed="false">Pause</button></section>
+<section class="notice-board" id="noticeBoard" aria-label="Notice board" hidden>
+  <strong class="notice-label"><i data-icon="bell"></i><span id="noticeLabel">Notice</span></strong>
+  <div class="notice-lanes">
+    <div class="notice-row" id="noticeUpperRow">
+      <div class="notice-window"></div>
+      <button class="notice-pause" type="button" aria-label="Pause upper notice row">Pause</button>
+    </div>
+    <div class="notice-row" id="noticeLowerRow" hidden>
+      <div class="notice-window"></div>
+      <button class="notice-pause" type="button" aria-label="Pause lower notice row">Pause</button>
+    </div>
+  </div>
+</section>
 <main id="main" tabindex="-1">
   <div class="main-column">
     <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">

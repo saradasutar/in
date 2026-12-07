@@ -230,12 +230,63 @@ const legacyWelcomeNotice = 'Welcome to India Tools — useful calendars and eve
 const noticeDefaults={enabled:true,label:'Notice',text:'Welcome — explore free calendars, calculators and everyday tools by Sarada Sutar.',link:'',speed:'normal'};
 let publishedNotice={...noticeDefaults};
 function cleanNotice(v){if(!v||typeof v!=='object')throw Error('Invalid notice settings');const link=String(v.link||'').trim();if(link){const u=new URL(link);if(u.protocol!=='https:'||u.username||u.password)throw Error('Use an HTTPS link without credentials.');}return {enabled:v.enabled===true,label:['Notice','Quote of the day','Announcement'].includes(v.label)?v.label:'Notice',text:v.text===legacyWelcomeNotice?noticeDefaults.text:String(v.text||'').slice(0,1000),link,speed:['slow','normal','fast'].includes(v.speed)?v.speed:'normal'};}
-function showNotice(c){$('noticeBoard').hidden=!c.enabled||!c.text.trim();$('noticeLabel').textContent=c.label;$('noticeTrack').replaceChildren();const el=document.createElement(c.link?'a':'span');el.textContent=c.text;if(c.link){el.href=c.link;el.target='_blank';el.rel='noopener noreferrer';}$('noticeTrack').append(el);$('noticeTrack').style.setProperty('--notice-duration',({slow:45,normal:28,fast:16})[c.speed]+'s');}
+const noticeRows = [$('noticeUpperRow'), $('noticeLowerRow')];
+for (const [index, row] of noticeRows.entries()) {
+  const button = row.querySelector('.notice-pause');
+  button.onclick = () => {
+    const paused = row.classList.toggle('is-paused');
+    button.textContent = paused ? 'Resume' : 'Pause';
+    button.setAttribute('aria-label', button.textContent + (index === 0 ? ' upper notice row' : ' lower notice row'));
+  };
+}
+
+function renderNoticeRow(row, messages, link) {
+  const viewport = row.querySelector('.notice-window');
+  viewport.replaceChildren();
+  row.hidden = messages.length === 0;
+  if (row.hidden) return;
+
+  const track = document.createElement('span');
+  track.className = 'notice-track';
+  const run = document.createElement('span');
+  run.className = 'notice-run';
+  for (const text of messages) {
+    const entry = document.createElement('span');
+    entry.className = 'notice-entry';
+    entry.textContent = text;
+    run.append(entry);
+  }
+  const duplicate = run.cloneNode(true);
+  duplicate.classList.add('notice-duplicate');
+  duplicate.setAttribute('aria-hidden', 'true');
+  track.append(run, duplicate);
+
+  if (!link) {
+    viewport.append(track);
+    return;
+  }
+  const anchor = document.createElement('a');
+  anchor.className = 'notice-link';
+  anchor.href = link;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  anchor.append(track);
+  viewport.append(anchor);
+}
+
+function showNotice(config) {
+  const lines = config.text.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean);
+  const board = $('noticeBoard');
+  board.hidden = !config.enabled || lines.length === 0;
+  $('noticeLabel').textContent = config.label;
+  board.style.setProperty('--notice-duration', {slow: '45s', normal: '28s', fast: '16s'}[config.speed]);
+  renderNoticeRow(noticeRows[0], lines.slice(0, 1), config.link);
+  renderNoticeRow(noticeRows[1], lines.slice(1), config.link);
+}
 function fillNotice(c){$('noticeEnabled').checked=c.enabled;$('noticeKind').value=c.label;$('noticeText').value=c.text;$('noticeLink').value=c.link;$('noticeSpeed').value=c.speed;}
 function readNotice(){if(!$('noticeForm').reportValidity())throw Error('Complete the highlighted fields.');return cleanNotice({enabled:$('noticeEnabled').checked,label:$('noticeKind').value,text:$('noticeText').value,link:$('noticeLink').value,speed:$('noticeSpeed').value});}
 showNotice(publishedNotice);
 const fallbackNoticeReady=fetch('./notice-board.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(v=>{publishedNotice=cleanNotice(v);showNotice(publishedNotice);}).catch(()=>{$('noticeStatus').textContent='Published settings could not be loaded. Showing the default notice; reload before editing.';$('noticePrepare').disabled=true;});
-$('noticePause').onclick=()=>{const paused=$('noticeBoard').classList.toggle('paused');$('noticePause').textContent=paused?'Resume':'Pause';$('noticePause').setAttribute('aria-pressed',String(paused));};
 $('noticeAdminOpen').onclick=()=>{fillNotice(publishedNotice);$('noticePublish').hidden=true;$('noticeAdmin').showModal();};
 $('noticeForm').onsubmit=e=>{e.preventDefault();try{showNotice(readNotice());$('noticeStatus').textContent='Preview only — close this window to see the bar. Not published.';}catch(e){$('noticeStatus').textContent=e.message;}};
 $('noticePrepare').onclick=()=>{try{$('noticeExport').value=JSON.stringify(readNotice(),null,2)+'\n';$('noticePublish').hidden=false;$('noticeStatus').textContent='Copy these settings and commit through GitHub to publish.';}catch(e){$('noticeStatus').textContent=e.message;}};
