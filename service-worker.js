@@ -1,6 +1,6 @@
 'use strict';
-const CACHE_NAME='india-tools-v2.4';
-const APP_SHELL=['./','./index.html','./dashboard.css?v=2.3','./dashboard.js?v=2.3','./tool-core.js?v=0.8','./leave-window.js?v=2.0','./central-government-holidays.ics','./govt-calendar.html','./govt-calendar.css?v=2.3','./govt-calendar.js?v=2.2','./holiday-reference.json','./blog/','./blog/blog.css?v=1','./blog/blog-ui.js?v=1','./blog/blog.js?v=1','./favicon.svg?v=2.3','./manifest.webmanifest?v=2.3','./notice-board.json','./CENTRAL-GOVT-CALCULATOR-NOTES.md'];
+const CACHE_NAME='india-tools-v2.4.1';
+const APP_SHELL=['./','./index.html','./dashboard.css?v=2.3','./dashboard.js?v=2.3','./tool-core.js?v=0.8','./leave-window.js?v=2.0','./central-government-holidays.ics','./govt-calendar.html','./govt-calendar.css?v=2.3','./govt-calendar.js?v=2.2','./holiday-reference.json','./blog/','./blog/blog.css?v=2','./blog/blog-ui.js?v=2','./blog/blog.js?v=2','./blog/cubbon-park.webp','./favicon.svg?v=2.3','./manifest.webmanifest?v=2.3','./notice-board.json','./CENTRAL-GOVT-CALCULATOR-NOTES.md'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('india-tools-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

@@ -3,21 +3,22 @@
 
   const $ = id => document.getElementById(id);
   const {node, image, metadata, renderArticle} = window.SaradaBlog;
-  const config = fetch('../india-config.json', {cache: 'no-store'}).then(async response => {
-    if (!response.ok) throw new Error('Configuration unavailable.');
-    const {backendUrl} = await response.json();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(backendUrl || '')) {
-      throw new Error('Blog not available yet.');
-    }
-    return backendUrl;
-  });
-  const slug = new URLSearchParams(location.search).get('post');
+  const parameters = new URLSearchParams(location.search);
+  const slug = parameters.get('post');
+  const sample = slug === null && parameters.get('preview') === 'post';
+  const filters = [...document.querySelectorAll('[data-category]')];
   let category = '';
   let nextOffset = null;
   let loading = false;
+  let queuedCategory = null;
 
   async function request(action, fields) {
-    const endpoint = await config;
+    const config = await fetch('../india-config.json', {cache: 'no-store'});
+    if (!config.ok) throw new Error('Configuration unavailable.');
+    const {backendUrl: endpoint} = await config.json();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) {
+      throw new Error('Blog not available yet.');
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
@@ -39,8 +40,8 @@
     }
   }
 
-  function postCard(post) {
-    const article = node('article', 'blog-card');
+  function postCard(post, feature) {
+    const article = node('article', 'blog-card' + (feature && post.cover?.data ? ' blog-card-feature' : ''));
     const link = node('a', 'blog-card-link');
     link.href = './?post=' + encodeURIComponent(post.slug);
     const cover = image(post.cover);
@@ -50,7 +51,7 @@
       link.append(media);
     }
     const text = node('div', 'blog-card-text');
-    text.append(metadata(post), node('h2', '', post.title));
+    text.append(metadata(post), node('h3', '', post.title));
     const summary = post.excerpt || post.cover?.caption;
     if (summary) text.append(node('p', '', summary));
     text.append(node('span', 'blog-read', 'Read post →'));
@@ -62,19 +63,20 @@
   async function loadPosts(offset = 0) {
     if (loading) return;
     loading = true;
-    const filters = document.querySelectorAll('[data-category]');
     filters.forEach(button => { button.disabled = true; });
     $('blogMore').hidden = true;
     $('blogRetry').hidden = true;
+    $('blogSampleLink').hidden = true;
     $('blogStatus').textContent = 'Loading posts…';
     if (!offset) $('blogList').replaceChildren();
     try {
       const {posts, nextOffset: next} = await request('blogList', {category, offset});
-      $('blogList').append(...posts.map(postCard));
+      $('blogList').append(...posts.map((post, index) => postCard(post, !offset && !category && index === 0)));
       nextOffset = next;
       $('blogMore').hidden = nextOffset === null;
       $('blogStatus').textContent = $('blogList').childElementCount ? ''
         : (category ? 'No posts in this category yet.' : 'No posts have been published yet.');
+      $('blogSampleLink').hidden = Boolean(category || $('blogList').childElementCount);
     } catch (_) {
       $('blogStatus').textContent = 'Posts are temporarily unavailable.';
       $('blogRetry').onclick = () => loadPosts(offset);
@@ -82,7 +84,20 @@
     } finally {
       filters.forEach(button => { button.disabled = false; });
       loading = false;
+      if (queuedCategory !== null) {
+        const value = queuedCategory;
+        queuedCategory = null;
+        chooseCategory(value);
+      }
     }
+  }
+
+  function showImage(img, caption) {
+    if (!img) return;
+    img.loading = 'eager';
+    $('blogPhotoFull').replaceChildren(img);
+    if (caption) $('blogPhotoFull').append(node('figcaption', '', caption));
+    $('blogPhotoViewer').showModal();
   }
 
   async function loadPost() {
@@ -96,7 +111,7 @@
         $('blogStatus').textContent = 'This post is unavailable. Browse all posts to see what is published.';
         return;
       }
-      renderArticle($('blogPost'), post);
+      renderArticle($('blogPost'), post, 'h1', photo => showImage(image(photo), photo.caption));
       document.title = post.title + ' · Sarada Sutar';
       $('blogShare').hidden = false;
       $('blogStatus').textContent = '';
@@ -107,15 +122,32 @@
     }
   }
 
-  for (const button of document.querySelectorAll('[data-category]')) {
-    button.addEventListener('click', () => {
-      category = button.dataset.category;
-      for (const filter of document.querySelectorAll('[data-category]')) {
-        filter.setAttribute('aria-pressed', String(filter === button));
-      }
-      loadPosts();
-    });
+  function loadSample() {
+    $('blogArchive').hidden = true;
+    $('blogReader').hidden = false;
+    $('blogStatus').textContent = '';
+    $('blogPost').replaceChildren($('blogSample').content.cloneNode(true));
+    const zoom = $('blogPost').querySelector('.blog-zoom');
+    zoom.onclick = () => showImage(zoom.querySelector('img').cloneNode(), 'Cubbon Park, Bengaluru');
+    document.title = 'Sample post design · Sarada Sutar';
   }
+
+  function chooseCategory(value) {
+    if (loading) {
+      queuedCategory = value;
+      return;
+    }
+    category = value;
+    $('blogBrowse').textContent = value === 'Site Updates' ? 'Site updates' : value || 'Latest posts';
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.category === value));
+    loadPosts();
+  }
+
+  for (const button of filters) {
+    button.addEventListener('click', () => chooseCategory(button.dataset.category));
+  }
+  $('blogPhotosJump').addEventListener('click', () => chooseCategory('Photos'));
+  $('blogPhotoViewer').addEventListener('close', () => $('blogPhotoFull').replaceChildren());
   $('blogMore').onclick = () => { if (nextOffset !== null) loadPosts(nextOffset); };
   $('blogCopy').onclick = async () => {
     const url = new URL('./', location.href);
@@ -127,6 +159,7 @@
       $('blogCopyStatus').textContent = url.href;
     }
   };
-  if (slug !== null) loadPost();
+  if (sample) loadSample();
+  else if (slug !== null) loadPost();
   else loadPosts();
 })();

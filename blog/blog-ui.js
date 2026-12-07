@@ -38,28 +38,47 @@
     return meta;
   }
 
-  function renderArticle(container, post, heading = 'h1') {
-    const title = node(heading, 'blog-article-title', post.title);
-    container.replaceChildren(metadata(post), title);
-    const photos = Array.isArray(post.photos) ? post.photos : [];
-    if (photos.length) {
-      const gallery = node('div', 'blog-gallery');
-      for (const photo of photos) {
-        const figure = node('figure');
-        const img = image(photo);
-        figure.append(img || node('p', 'blog-photo-missing', 'Photo unavailable'));
-        if (photo.caption) figure.append(node('figcaption', '', photo.caption));
-        gallery.append(figure);
+  function renderArticle(container, post, heading = 'h1', showPhoto) {
+    const head = node('div', 'blog-article-head');
+    head.append(metadata(post), node(heading, 'blog-article-title', post.title), node('p', 'blog-byline', 'By Sarada Sutar'));
+    container.replaceChildren(head);
+    const flow = node('div', 'blog-article-flow');
+    const [cover, ...otherPhotos] = Array.isArray(post.photos) ? post.photos : [];
+
+    function figure(photo, isCover = false) {
+      const fig = node('figure', isCover ? 'blog-post-cover' : '');
+      const img = image(photo);
+      if (img && isCover) img.loading = 'eager';
+      if (img && showPhoto) {
+        const zoom = node('button', 'blog-zoom');
+        zoom.type = 'button';
+        zoom.setAttribute('aria-label', 'Enlarge photo: ' + (photo.alt || post.title));
+        const label = node('span', 'blog-zoom-label', 'Enlarge');
+        label.setAttribute('aria-hidden', 'true');
+        zoom.append(img, label);
+        zoom.onclick = () => showPhoto(photo);
+        fig.append(zoom);
+      } else {
+        fig.append(img || node('p', 'blog-photo-missing', 'Photo unavailable'));
       }
-      container.append(gallery);
+      if (photo.caption) fig.append(node('figcaption', '', photo.caption));
+      return fig;
     }
+
+    if (cover) flow.append(figure(cover, true));
     if (post.body) {
       const body = node('div', 'blog-text');
       for (const paragraph of post.body.trim().split(/\n[\t ]*\n+/)) {
         body.append(node('p', '', paragraph));
       }
-      container.append(body);
+      flow.append(body);
     }
+    if (otherPhotos.length) {
+      const gallery = node('div', 'blog-gallery');
+      for (const photo of otherPhotos) gallery.append(figure(photo));
+      flow.append(gallery);
+    }
+    if (flow.childElementCount) container.append(flow);
   }
 
   window.SaradaBlog = {node, when, image, metadata, renderArticle};

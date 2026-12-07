@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174c88">
+  <meta name="theme-color" content="#153c34">
   <meta name="description" content="Read articles, browse photos and follow website updates from Sarada Sutar.">
   <link rel="canonical" href="https://saradasutar.github.io/in/blog/">
   <link rel="icon" href="../favicon.svg?v=2.3" type="image/svg+xml">
   <link rel="stylesheet" href="../govt-calendar.css?v=2.3">
-  <link rel="stylesheet" href="./blog.css?v=1">
-  <script src="./blog-ui.js?v=1" defer></script>
-  <script src="./blog.js?v=1" defer></script>
+  <link rel="stylesheet" href="./blog.css?v=2">
+  <script src="./blog-ui.js?v=2" defer></script>
+  <script src="./blog.js?v=2" defer></script>
   <title>Blog &amp; Photos · Sarada Sutar</title>
 </head>
-<body>
+<body class="blog-page">
   <a class="skip-link" href="#blogMain">Skip to blog</a>
   <aside class="side-nav" aria-label="Site navigation">
     <a class="site-brand" href="../"><span aria-hidden="true">SS</span>Sarada Sutar</a>
@@ -23,38 +23,53 @@
       <a href="../govt-calendar.html">Govt Calendar</a>
       <a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
     </nav>
-    <div class="side-foot"><a href="../admin.html#blogPanel">Admin login</a></div>
   </aside>
   <div class="page-shell">
     <header class="topbar">
-      <a class="blog-home" href="../">Sarada Sutar</a>
-      <div class="toplinks"><a href="../govt-calendar.html">Govt Calendar</a></div>
+      <a class="blog-home" href="../">← Dashboard</a>
+      <div class="toplinks"><a href="../admin.html#blogPanel">Admin</a></div>
     </header>
     <main id="blogMain" class="blog-main" tabindex="-1">
       <div id="blogArchive">
         <section class="blog-hero" aria-labelledby="blogTitle">
-          <h1 id="blogTitle">Blog &amp; Photos</h1>
-          <p>Articles, photographs and website updates by Sarada Sutar.</p>
+          <div class="blog-hero-copy">
+            <h1 id="blogTitle">Blog &amp; <em>Photos</em></h1>
+            <p>Personal articles, photographs and updates from Sarada Sutar.</p>
+            <div class="blog-hero-actions">
+              <a class="blog-hero-primary" href="#blogBrowse">Browse posts <span aria-hidden="true">↓</span></a>
+              <a class="blog-hero-link" href="#blogBrowse" id="blogPhotosJump">Browse photos</a>
+            </div>
+          </div>
+          <figure class="blog-hero-photo">
+            <img src="./cubbon-park.webp" width="1024" height="683" alt="A path through towering trees in Cubbon Park, Bengaluru" fetchpriority="high">
+            <figcaption>Cubbon Park, Bengaluru<br><a href="https://commons.wikimedia.org/wiki/File:Cubbon_Park-Bangalore.jpg">Anshulmahoba</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized</figcaption>
+          </figure>
         </section>
-        <div class="blog-filters" role="group" aria-label="Filter posts">
-          <button type="button" data-category="" aria-pressed="true">All posts</button>
-          <button type="button" data-category="Articles" aria-pressed="false">Articles</button>
-          <button type="button" data-category="Photos" aria-pressed="false">Photos</button>
-          <button type="button" data-category="Site Updates" aria-pressed="false">Site updates</button>
+        <div class="blog-browse">
+          <h2 id="blogBrowse" tabindex="-1">Latest posts</h2>
+          <div class="blog-filters" role="group" aria-label="Filter posts">
+            <button type="button" data-category="" aria-pressed="true">All posts</button>
+            <button type="button" data-category="Articles" aria-pressed="false">Articles</button>
+            <button type="button" data-category="Photos" aria-pressed="false">Photos</button>
+            <button type="button" data-category="Site Updates" aria-pressed="false">Site updates</button>
+          </div>
         </div>
         <div id="blogList" class="blog-grid"></div>
         <button type="button" id="blogMore" class="blog-button" hidden>Load more</button>
       </div>
       <div id="blogReader" hidden>
-        <a class="blog-back" href="./">← All posts</a>
-        <article class="blog-article" id="blogPost"></article>
-        <div id="blogShare" class="blog-share" hidden>
-          <button type="button" id="blogCopy" class="blog-button">Copy post link</button>
-          <span id="blogCopyStatus" role="status"></span>
+        <div class="blog-reader-tools">
+          <a class="blog-back" href="./">← All posts</a>
+          <div id="blogShare" class="blog-share" hidden>
+            <button type="button" id="blogCopy" class="blog-button">Copy post link</button>
+            <span id="blogCopyStatus" role="status"></span>
+          </div>
         </div>
+        <article class="blog-article" id="blogPost"></article>
       </div>
       <p class="blog-status" id="blogStatus" role="status">Loading posts…</p>
       <button type="button" id="blogRetry" class="blog-button" hidden>Try again</button>
+      <a id="blogSampleLink" class="blog-sample-link" href="./?preview=post" hidden>See a sample post →</a>
       <noscript><p>Enable JavaScript to read the blog.</p></noscript>
     </main>
     <footer class="blog-footer"><span>Sarada Sutar</span><a href="../admin.html#blogPanel">Admin login</a></footer>
@@ -62,5 +77,26 @@
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="../">Overview</a><a href="../#tools">Tools</a><a href="../govt-calendar.html">Govt Calendar</a><a href="./" class="active" aria-current="page">Blog &amp; Photos</a>
   </nav>
+  <dialog id="blogPhotoViewer" class="blog-photo-viewer" aria-label="Photo viewer">
+    <form method="dialog"><button type="submit" class="blog-button">Close photo</button></form>
+    <figure id="blogPhotoFull"></figure>
+  </dialog>
+  <template id="blogSample">
+    <div class="blog-article-head">
+      <div class="blog-meta"><span class="blog-category">Sample post</span></div>
+      <h1 class="blog-article-title">Under the trees</h1>
+      <p class="blog-byline">A preview of the reading layout</p>
+    </div>
+    <div class="blog-article-flow">
+      <figure class="blog-post-cover">
+        <button type="button" class="blog-zoom" aria-label="Enlarge the Cubbon Park photo">
+          <img src="./cubbon-park.webp" width="1024" height="683" alt="A sunlit path framed by trees in Cubbon Park, Bengaluru">
+          <span class="blog-zoom-label" aria-hidden="true">Enlarge</span>
+        </button>
+        <figcaption>Cubbon Park, Bengaluru · <a href="https://commons.wikimedia.org/wiki/File:Cubbon_Park-Bangalore.jpg">Anshulmahoba</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized</figcaption>
+      </figure>
+      <div class="blog-text"><p>A quiet path, a canopy of green, and a little time to slow down. A photograph can make a familiar place feel new again.</p></div>
+    </div>
+  </template>
 </body>
 </html>
