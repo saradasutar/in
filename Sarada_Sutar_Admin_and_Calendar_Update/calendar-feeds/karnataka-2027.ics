@@ -1,0 +1,195 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sarada Sutar//Government calendar editions//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Karnataka · Central Government offices · 2027 closed holiday
+ s
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:karnataka-2027-makar-sankaranti@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Makar Sankaranti
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-republic-day@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Republic Day
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-id-ul-fitr@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Id-ul-Fitr
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ . The date may change with moon sighting.
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-good-friday@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Good Friday
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-ugadi@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Ugadi
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-mahavir-jayanti@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Mahavir Jayanti
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-id-ul-zuha-bakrid@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Id-ul-Zuha (Bakrid)
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ . The date may change with moon sighting.
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-buddha-purnima@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Buddha Purnima
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-muharram@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Muharram
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ . The date may change with moon sighting.
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-independence-day@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Independence Day
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-milad-un-nabi-id-e-milad@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Milad-un-Nabi / Id-e-Milad
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ . The date may change with moon sighting.
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-mahatma-gandhi-s-birthday@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:Mahatma Gandhi's Birthday
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-dussehra-mahanavmi@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:Dussehra (Mahanavmi)
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-dussehra-vijayadashami@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Dussehra (Vijayadashami)
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-diwali-deepavali@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Diwali (Deepavali)
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-guru-nanak-s-birthday@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Guru Nanak's Birthday
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:karnataka-2027-christmas-day@saradasutar.github.io
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Christmas Day
+DESCRIPTION:CGEWCC Karnataka annexures. Confirm the applicable office order
+ .
+URL:https://saradasutar.github.io/in/calendar-docs/karnataka-2027.pdf#page=
+ 2
+END:VEVENT
+END:VCALENDAR

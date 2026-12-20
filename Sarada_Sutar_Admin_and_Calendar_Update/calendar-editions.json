@@ -1,0 +1,335 @@
+[
+  {
+    "office": "karnataka",
+    "year": 2027,
+    "name": "Karnataka · Central Government offices",
+    "sourceUrl": "./calendar-docs/karnataka-2027.pdf#page=2",
+    "sourceLabel": "CGEWCC Karnataka annexures",
+    "holidays": [
+      {
+        "date": "2027-01-14",
+        "name": "Makar Sankaranti"
+      },
+      {
+        "date": "2027-01-26",
+        "name": "Republic Day"
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Id-ul-Fitr",
+        "moon": true
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday"
+      },
+      {
+        "date": "2027-04-07",
+        "name": "Ugadi"
+      },
+      {
+        "date": "2027-04-19",
+        "name": "Mahavir Jayanti"
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Buddha Purnima"
+      },
+      {
+        "date": "2027-06-16",
+        "name": "Muharram",
+        "moon": true
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Independence Day"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true
+      },
+      {
+        "date": "2027-10-02",
+        "name": "Mahatma Gandhi's Birthday"
+      },
+      {
+        "date": "2027-10-08",
+        "name": "Dussehra (Mahanavmi)"
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Dussehra (Vijayadashami)"
+      },
+      {
+        "date": "2027-10-29",
+        "name": "Diwali (Deepavali)"
+      },
+      {
+        "date": "2027-11-14",
+        "name": "Guru Nanak's Birthday"
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day"
+      }
+    ],
+    "pdf": "./calendar-docs/karnataka-2027.pdf",
+    "updated": "2026-12-20",
+    "previewImage": "./calendar-docs/karnataka-2027.webp"
+  },
+  {
+    "office": "delhi",
+    "year": 2027,
+    "name": "Delhi / New Delhi · DoPT",
+    "sourceUrl": "https://www.csir.res.in/sites/default/files/2026-07/holiday-list-eng.pdf#page=4",
+    "sourceLabel": "DoPT O.M. dated 16 July 2026, Annexure I",
+    "holidays": [
+      {
+        "date": "2027-01-26",
+        "name": "Republic Day"
+      },
+      {
+        "date": "2027-03-10",
+        "name": "Id-ul-Fitr",
+        "moon": true
+      },
+      {
+        "date": "2027-03-23",
+        "name": "Holi"
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Good Friday"
+      },
+      {
+        "date": "2027-04-15",
+        "name": "Ram Navami"
+      },
+      {
+        "date": "2027-04-19",
+        "name": "Mahavir Jayanti"
+      },
+      {
+        "date": "2027-05-17",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true
+      },
+      {
+        "date": "2027-05-20",
+        "name": "Buddha Purnima"
+      },
+      {
+        "date": "2027-06-16",
+        "name": "Muharram",
+        "moon": true
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Independence Day"
+      },
+      {
+        "date": "2027-08-15",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true
+      },
+      {
+        "date": "2027-08-25",
+        "name": "Janmashtami (Vaishnav)"
+      },
+      {
+        "date": "2027-10-02",
+        "name": "Mahatma Gandhi's Birthday"
+      },
+      {
+        "date": "2027-10-09",
+        "name": "Dussehra (Vijaya Dashmi)"
+      },
+      {
+        "date": "2027-10-29",
+        "name": "Diwali (Deepavali)"
+      },
+      {
+        "date": "2027-11-14",
+        "name": "Guru Nanak's Birthday"
+      },
+      {
+        "date": "2027-12-25",
+        "name": "Christmas Day"
+      }
+    ],
+    "pdf": "./calendar-docs/delhi-2027.pdf",
+    "updated": "2026-12-20",
+    "previewImage": "./calendar-docs/delhi-2027.webp"
+  },
+  {
+    "office": "karnataka",
+    "year": 2026,
+    "name": "Karnataka · Central Government offices",
+    "sourceUrl": "https://nivedi.res.in/holidays.php",
+    "sourceLabel": "ICAR–NIVEDI Bengaluru holiday order",
+    "holidays": [
+      {
+        "date": "2026-01-14",
+        "name": "Makara Sankranti"
+      },
+      {
+        "date": "2026-01-26",
+        "name": "Republic Day"
+      },
+      {
+        "date": "2026-03-19",
+        "name": "Ugadi"
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Id-ul-Fitr",
+        "moon": true
+      },
+      {
+        "date": "2026-03-31",
+        "name": "Mahavir Jayanti"
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday"
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Buddha Purnima"
+      },
+      {
+        "date": "2026-05-28",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true
+      },
+      {
+        "date": "2026-06-26",
+        "name": "Muharram",
+        "moon": true
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Independence Day"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true
+      },
+      {
+        "date": "2026-09-14",
+        "name": "Ganesh Chaturthi"
+      },
+      {
+        "date": "2026-10-02",
+        "name": "Mahatma Gandhi’s Birthday"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra (Vijaya Dashami)"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Diwali (Deepavali)"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Nanak’s Birthday"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+      }
+    ],
+    "revisionUrl": "https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf"
+  },
+  {
+    "office": "delhi",
+    "year": 2026,
+    "name": "Delhi / New Delhi · DoPT",
+    "sourceUrl": "https://rb.indianrailways.gov.in/uploads/directorate/establishment/2025/Letter_20250805_HolidaysList2026.pdf#page=5",
+    "sourceLabel": "DoPT O.M. dated 3 July 2025, Annexure I",
+    "holidays": [
+      {
+        "date": "2026-01-26",
+        "name": "Republic Day"
+      },
+      {
+        "date": "2026-03-04",
+        "name": "Holi"
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Id-ul-Fitr",
+        "moon": true
+      },
+      {
+        "date": "2026-03-26",
+        "name": "Ram Navami"
+      },
+      {
+        "date": "2026-03-31",
+        "name": "Mahavir Jayanti"
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Good Friday"
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Buddha Purnima"
+      },
+      {
+        "date": "2026-05-28",
+        "name": "Id-ul-Zuha (Bakrid)",
+        "moon": true
+      },
+      {
+        "date": "2026-06-26",
+        "name": "Muharram",
+        "moon": true
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Independence Day"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Milad-un-Nabi / Id-e-Milad",
+        "moon": true
+      },
+      {
+        "date": "2026-09-04",
+        "name": "Janmashtami (Vaishnav)"
+      },
+      {
+        "date": "2026-10-02",
+        "name": "Mahatma Gandhi's Birthday"
+      },
+      {
+        "date": "2026-10-20",
+        "name": "Dussehra"
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Diwali (Deepavali)"
+      },
+      {
+        "date": "2026-11-24",
+        "name": "Guru Nanak's Birthday"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Christmas Day"
+      }
+    ],
+    "pdf": "https://rb.indianrailways.gov.in/uploads/directorate/establishment/2025/Letter_20250805_HolidaysList2026.pdf",
+    "revisionUrl": "https://www.icmr.gov.in/icmrobject/uploads/Circular/1779704410_changeofdateofholidayonaccountofid-u-zuha.pdf#page=2"
+  }
+]

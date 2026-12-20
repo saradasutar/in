@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c88">
+  <meta name="description" content="Prepare a note sheet, draft letter, or meeting minutes. Preview, copy to Word, or print on A4.">
+  <title>Office templates · Sarada Sutar</title>
+  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml">
+  <link rel="stylesheet" href="./govt-calendar.css?v=2.3">
+  <link rel="stylesheet" href="./dashboard-features.css?v=1">
+  <script src="./office-templates.js?v=1" defer></script>
+</head>
+<body class="office-page">
+  <a class="skip-link" href="#officeMain">Skip to office templates</a>
+  <aside class="side-nav" aria-label="Site navigation">
+    <a class="site-brand" href="./"><span aria-hidden="true">SS</span>Sarada Sutar</a>
+    <nav><a href="./">Overview</a><a href="./govt-calendar.html">Govt Calendar</a><a href="./#tools">All tools</a><a href="./office-templates.html" class="active" aria-current="page">Office templates</a><a href="./blog/">Blog &amp; Photos</a></nav>
+  </aside>
+  <div class="page-shell">
+    <header class="topbar"><div><strong>Sarada Sutar</strong></div><div class="toplinks"><a href="./#tools">All tools</a></div></header>
+    <main id="officeMain">
+      <section class="office-masthead" aria-labelledby="officeTitle">
+        <h1 id="officeTitle">Office templates</h1>
+        <p>Prepare your document here, then copy it into Word or print on A4.</p>
+        <div class="template-choices" role="group" aria-label="Choose a template">
+          <button type="button" data-template="note" aria-pressed="true">Note sheet</button>
+          <button type="button" data-template="letter" aria-pressed="false">Draft letter</button>
+          <button type="button" data-template="minutes" aria-pressed="false">Meeting minutes</button>
+        </div>
+      </section>
+      <div class="office-desk">
+        <section class="feature-panel office-editor" aria-labelledby="templateTitle">
+          <div class="feature-heading"><div><h2 id="templateTitle">Note sheet</h2><p>Drafts stay on this page. Copy your document before closing it.</p></div></div>
+          <form id="templateFields" class="office-fields" autocomplete="off"></form>
+        </section>
+        <section class="feature-panel office-preview" aria-labelledby="officePreviewTitle">
+          <div class="feature-heading"><h2 id="officePreviewTitle">Document preview</h2><div class="edition-actions"><button type="button" class="feature-primary" id="officeCopy">Copy for Word</button><button type="button" class="feature-secondary" id="officePrint">Print A4</button></div></div>
+          <div class="office-document" id="officeDocument" aria-label="Document preview"></div>
+          <p class="feature-status" role="status" id="officeStatus"></p>
+          <label id="officeFallback" hidden for="officeText">Copy this text<textarea id="officeText" readonly rows="8"></textarea></label>
+        </section>
+      </div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a href="./">Overview</a><a href="./govt-calendar.html">Calendar</a><a href="./#tools">Tools</a><a href="./office-templates.html" class="active" aria-current="page">Templates</a></nav>
+</body>
+</html>
