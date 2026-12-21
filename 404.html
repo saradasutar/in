@@ -1,23 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · Sarada Sutar</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title>
 <script>
 (function () {
   var path = window.location.pathname;
-  if (!/^\/in\//i.test(path)) return;
-  var name = path.slice(4).toLowerCase();
-  // Documentation has capitalised filenames; public HTML and assets use lowercase.
-  var documents = {
-    'readme.md': 'README.md',
-    'upgrade-status.md': 'UPGRADE-STATUS.md',
-    '100-upgrade-roadmap.md': '100-UPGRADE-ROADMAP.md',
-    'annual-calendar-workflow.md': 'ANNUAL-CALENDAR-WORKFLOW.md',
-    'central-govt-calculator-notes.md': 'CENTRAL-GOVT-CALCULATOR-NOTES.md',
-    'public-dashboard-strategy.md': 'PUBLIC-DASHBOARD-STRATEGY.md',
-    'validation.md': 'VALIDATION.md'
+  var match = /^\/([^/]+)(\/.*)?$/.exec(path);
+  if (!match) return;
+  var section = match[1].toLowerCase();
+  // HR is a separate GitHub Pages project. Normalize only its known entry paths.
+  if (section === 'hr' && (!match[2] || match[2] === '/' || /^\/index\.html$/i.test(match[2]))) {
+    var canonical = '/HR/';
+    if (path !== canonical) window.location.replace(canonical + window.location.search + window.location.hash);
+    return;
+  }
+  var pages = {
+      "": "/",
+      "index.html": "/",
+      "admin.html": "/admin.html",
+      "govt-calendar.html": "/govt-calendar.html",
+      "blog": "/blog/",
+      "blog/": "/blog/",
+      "blog/index.html": "/blog/"
   };
-  var canonical = '/in/' + (documents[name] || name);
-  if (canonical !== path) {
-    window.location.replace(window.location.origin + canonical + window.location.search + window.location.hash);
+  var downloads = {
+      "100-upgrade-roadmap.md": "/100-UPGRADE-ROADMAP.md",
+      "annual-calendar-workflow.md": "/ANNUAL-CALENDAR-WORKFLOW.md",
+      "central-govt-calculator-notes.md": "/CENTRAL-GOVT-CALCULATOR-NOTES.md",
+      "public-dashboard-strategy.md": "/PUBLIC-DASHBOARD-STRATEGY.md",
+      "upgrade-status.md": "/UPGRADE-STATUS.md",
+      "validation.md": "/VALIDATION.md",
+      "readme.md": "/in/README.md",
+      "central-government-holidays.ics": "/central-government-holidays.ics"
+  };
+
+  var name = (match[2] || '/').slice(1).toLowerCase();
+  var legacy = section === 'in';
+  if (!legacy) name = path.slice(1).toLowerCase();
+  var target = Object.prototype.hasOwnProperty.call(pages, name) ? pages[name] : '';
+  if (legacy && Object.prototype.hasOwnProperty.call(downloads, name)) target = downloads[name];
+  if (target && target !== path) {
+    window.location.replace(target + window.location.search + window.location.hash);
+    return;
+  }
+  if (section === 'reports' && match[1] !== section) {
+    window.location.replace(window.location.origin + '/' + section + (match[2] || '/') + window.location.search + window.location.hash);
   }
 })();
-</script></head><body><main style="font:16px system-ui;max-width:640px;margin:3rem auto;padding:1rem"><h1>Page not found</h1><p>Check the address or open the dashboard.</p><p><a href="/in/">Open Sarada Sutar</a> · <a href="/in/govt-calendar.html">Govt Calendar</a></p></main></body></html>
+</script></head><body><main style="font:16px system-ui;max-width:640px;margin:3rem auto;padding:1rem"><h1>Page not found</h1><p>The requested page is unavailable.</p><p><a href="/HR/">Open HR Dashboard</a> · <a href="/reports/">Open Reports</a> · <a href="/">Home</a></p></main></body></html>

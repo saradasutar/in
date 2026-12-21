@@ -1,122 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#245bc2"><meta name="color-scheme" content="light dark"><link rel="manifest" href="./manifest.webmanifest?v=2.3"><link rel="canonical" href="https://saradasutar.github.io/in/">
-  <meta name="description" content="Free calendars by Sarada Sutar, date calculators, GST and loan EMI calculators, number tools and text utilities for everyday life. No public account needed.">
-  <meta property="og:title" content="Sarada Sutar · Everyday, made easier."><meta property="og:description" content="Your everyday toolkit: calendars, calculations and useful little shortcuts. Free to use."><meta property="og:type" content="website"><meta property="og:url" content="https://saradasutar.github.io/in/"><meta name="twitter:card" content="summary">
-  <title>Sarada Sutar · Everyday, made easier.</title>
-  <link rel="icon" href="./favicon.svg?v=2.3" type="image/svg+xml"><link rel="stylesheet" href="./dashboard.css?v=2.4">
-  <script src="./tool-core.js?v=0.8" defer></script><script src="./leave-window.js?v=2.0" defer></script><script src="./dashboard.js?v=2.4" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarada Sutar</title>
+  <link rel="canonical" href="https://saradasutar.github.io/">
+  <script>window.location.replace("/" + window.location.search + window.location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<aside class="sidebar" aria-label="Dashboard navigation">
-  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SS</span>Sarada Sutar</a>
-  <div class="side-label">YOUR EVERYDAY TOOLKIT</div>
-  <nav aria-label="Main navigation">
-    <a href="#main" class="active" aria-current="location"><i data-icon="home"></i><span>Overview</span></a>
-    <a href="#tools"><i data-icon="grid"></i><span>All tools</span></a>
-    <a href="#calendar"><i data-icon="calendar"></i><span>Calendar</span></a>
-    <a href="./govt-calendar.html"><i data-icon="book"></i><span>Govt calendars</span></a>
-    <a href="#leavePlanner"><i data-icon="calendar"></i><span>Leave planner</span></a>
-    <a href="./blog/"><i data-icon="book"></i><span>Blog &amp; Photos</span></a>
-  </nav>
-  <div class="sidebar-bottom"><div class="side-note"><strong>A little easier, every day.</strong>Useful tools, thoughtfully made.<br>Free for everyone.</div><a class="side-admin" href="./admin.html"><i data-icon="lock"></i>Admin login<i data-icon="arrow"></i></a></div>
-</aside>
-<header class="topbar">
-  <div class="top-title"><span class="desktop-title">Your daily dashboard</span><span class="mobile-brand">Sarada Sutar</span><small>A little clarity for your everyday.</small></div>
-  <div class="top-actions"><time id="headerDate"></time><button id="themeToggle" class="icon-button theme-button" type="button" aria-label="Use dark theme" aria-pressed="false"><i data-icon="moon"></i><span id="themeLabel">Dark mode</span></button></div>
-</header>
-<section class="notice-board" id="noticeBoard" aria-label="Notice board" hidden>
-  <strong class="notice-label"><i data-icon="bell"></i><span id="noticeLabel">Notice</span></strong>
-  <div class="notice-lanes">
-    <div class="notice-row" id="noticeUpperRow">
-      <div class="notice-window"></div>
-      <button class="notice-pause" type="button" aria-label="Pause upper notice row">Pause</button>
-    </div>
-    <div class="notice-row" id="noticeLowerRow" hidden>
-      <div class="notice-window"></div>
-      <button class="notice-pause" type="button" aria-label="Pause lower notice row">Pause</button>
-    </div>
-  </div>
-</section>
-<main id="main" tabindex="-1">
-  <div class="main-column">
-    <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
-      <div class="welcome-head"><span class="eyebrow">Small tools. More possibilities.</span><button type="button" id="welcomeToggle" class="welcome-toggle" aria-expanded="true" aria-controls="welcomeDetails">Compact view</button></div>
-      <h1 id="welcomeTitle">Everyday, <em>made easier.</em></h1>
-      <div id="welcomeDetails"><p class="lead">Your calendar, quick calculations, and useful little shortcuts. All together in one welcoming place.</p></div>
-      <form class="search" id="searchForm" role="search"><i data-icon="search"></i><input id="search" type="search" aria-label="Find a tool" placeholder="What would you like to do?" autocomplete="off"><button class="clear-search" id="clearSearch" type="button" aria-label="Clear tool search" hidden>Clear</button><button class="primary">Search</button></form>
-      <div class="welcome-foot"><i data-icon="shield"></i>No account needed · Calculations stay in your browser</div><div class="welcome-shortcuts" aria-label="Quick access"><a href="#doptCalendarCard">Holiday calendar</a><a href="#leavePlanner">Plan a leave window</a><a href="#tools">Browse 21 tools</a><a href="./blog/">Blog &amp; Photos</a></div>
-    </section>
-    <section class="dopt-calendar-card" id="doptCalendarCard" aria-labelledby="doptCalendarTitle">
-      <div class="dopt-calendar-head">
-        <div><span class="eyebrow">Central Government holidays</span><h2 id="doptCalendarTitle">Monthly holiday calendar</h2><p>DoPT compulsory holidays · Bengaluru / Karnataka office reference</p></div>
-        <div class="dopt-month-nav"><button id="doptPrev" type="button" class="icon-button" aria-label="Previous month">‹</button><strong id="doptMonthLabel" aria-live="polite"></strong><button id="doptNext" type="button" class="icon-button" aria-label="Next month">›</button><div class="dopt-jump"><select id="doptJumpMonth" aria-label="Jump to holiday month"></select><select id="doptJumpYear" aria-label="Jump to holiday year"><option value="2026">2026</option><option value="2027">2027</option></select><button id="doptToday" type="button" class="secondary">Today</button></div></div>
-      </div>
-      <div class="dopt-calendar-layout">
-        <div class="dopt-month-grid" id="doptMonthGrid" role="group" aria-label="Monthly calendar with DoPT holidays"></div>
-        <aside class="dopt-month-agenda" aria-label="Holidays this month"><div class="dopt-agenda-title">Holidays this month</div><div id="doptHolidayList"></div><p id="doptSelectedDate" class="dopt-selected-date" aria-live="polite">Select a date to see its details.</p></aside>
-      </div>
-      <p id="nextHoliday" class="next-holiday" role="status"></p>
-      <details class="dopt-extra"><summary>Reference layers, saved RH and source notes</summary>
-      <div class="dopt-calendar-controls">
-        <div class="dopt-source-toggles">
-          <label class="dopt-toggle"><input id="doptShowCG" type="checkbox" checked> Bengaluru Central Govt RH (2026)</label>
-          <label class="dopt-toggle"><input id="doptShowKarnataka" type="checkbox"> Karnataka State RH (2027) · reference only</label>
-          <label class="dopt-toggle"><input id="doptShowDelhiRH" type="checkbox"> Delhi DoPT RH · reference only</label>
-        </div>
-        <span id="doptShortlistCount" class="dopt-shortlist-count">0 saved in my RH shortlist</span>
-      </div>
-      <div class="dopt-calendar-foot"><span><i class="dopt-dot dopt-dot-holiday"></i> Compulsory holiday</span><span><i class="dopt-dot dopt-dot-cg"></i> Bengaluru CGEWCC closed</span><span><i class="dopt-dot dopt-dot-restricted"></i> Bengaluru CGEWCC RH</span><span><i class="dopt-dot dopt-dot-state"></i> Karnataka State RH reference</span><span><i class="dopt-dot dopt-dot-weekend"></i> Weekend</span><a href="https://nivedi.res.in/holidays.php" target="_blank" rel="noopener noreferrer">Bengaluru CGEWCC 2026 order ↗</a><a href="https://www.nftets.org/adminupload/1779358020Holiday%20Circular.pdf" target="_blank" rel="noopener noreferrer">Bakrid date revision ↗</a><a href="https://m.daijiworld.com/news/newsDisplay?newsID=1335984" target="_blank" rel="noopener noreferrer">Karnataka 2027 RH reference ↗</a><button id="doptPrint" type="button" class="quiet-button">Print holiday calendar</button><a href="https://dtf.in/wp-content/files/DoPT_O.M._dated_16.07.2026__Holidays_to_be_observed_in_Central_Government_Offices_during_the_year_2027_-_reg...PDF" target="_blank" rel="noopener noreferrer">2027 DoPT OM ↗</a><a href="https://d1jmc0u14z2tmp.cloudfront.net/uploads/media/List-of-Holiday-2026-DoPT-0693911b85f7cc3-00668785.pdf" target="_blank" rel="noopener noreferrer">2026 DoPT OM ↗</a></div>
-      <p class="dopt-calendar-note"><strong>Source and applicability:</strong> Bengaluru 2026 closed and restricted holidays are based on the ICAR-NIVEDI Bengaluru office order issued in pursuance of the Karnataka CGEWCC letter; its Bakrid date was subsequently changed to 28 May 2026 by a CGEWCC Karnataka circular. This is a Bengaluru Central Government office reference; confirm your own department's adopted list and amendments. Karnataka State 2027 RH is a separate state-government list and is not automatically applicable to Central Government offices. Delhi DoPT Annexure-II RH is shown only as a reference when selected. Moon-dependent dates may change.</p>
-      </details>
-    </section>
-    <section class="leave-planner-card" id="leavePlanner" aria-labelledby="leavePlannerTitle">
-      <div class="leave-planner-intro"><div><span class="eyebrow">Plan with clarity</span><h2 id="leavePlannerTitle">My leave window</h2><p>Choose a period to see the weekends and listed closed holidays inside it.</p></div><span class="leave-badge">2026–27</span></div>
-      <form id="leaveForm" class="leave-form"><label for="leaveStart">First day<input id="leaveStart" type="date" min="2026-01-01" max="2027-12-31" required></label><label for="leaveEnd">Last day<input id="leaveEnd" type="date" min="2026-01-01" max="2027-12-31" required></label><label class="leave-saturday"><input id="leaveSaturdayWorking" type="checkbox"> Saturdays are working days in my office</label><button class="primary" type="submit">Preview my days</button></form>
-      <p id="leaveError" class="leave-error" role="alert"></p>
-      <div id="leaveResult" class="leave-result" hidden><div class="leave-metrics"><div><strong id="leaveTotal">—</strong><span>Calendar days</span></div><div><strong id="leaveWeekend">—</strong><span>Weekend days</span></div><div><strong id="leaveClosed">—</strong><span>Listed closed weekdays</span></div><div class="leave-highlight"><strong id="leaveNeeded">—</strong><span>Possible leave days</span></div></div><p id="leaveSummary" class="leave-summary" role="status"></p><div id="leaveEvents" class="leave-events"></div></div>
-      <p class="leave-caveat">Planning estimate only: it assumes Sundays and, unless changed above, Saturdays are non-working. It subtracts listed DoPT compulsory holidays plus Bengaluru closed dates for 2026. It does not count restricted holidays, office-specific duty rosters, or the three locally selected 2027 closed holidays. Confirm the applicable office order and leave sanction.</p>
-    </section>
-    <section id="tools" aria-labelledby="toolsTitle">
-      <div class="sectionhead"><div><h2 id="toolsTitle">Your everyday toolkit</h2><p>A useful answer, just a few taps away.</p></div><span class="tool-count" aria-label="21 available tools">21</span></div>
-      <div class="tool-toolbar"><div class="filters" role="group" aria-label="Tool category"><button class="filter" data-category="All" aria-pressed="true">All tools</button><button class="filter" data-category="Dates" aria-pressed="false">Dates</button><button class="filter" data-category="Numbers" aria-pressed="false">Numbers</button><button class="filter" data-category="Text" aria-pressed="false">Text</button><button class="filter" data-category="Utility" aria-pressed="false">Utility</button></div><select id="toolView" aria-label="Choose which tools to show"><option value="all">All available tools</option><option value="favorites">My favourites</option><option value="recent">Recently used</option></select></div>
-      <div class="tools" id="toolCards"></div>
-      <div class="empty-state" id="empty" hidden><i data-icon="search"></i><h3 id="emptyTitle">No matching tools</h3><p id="emptyMessage">Try another word or choose a different category.</p><button id="resetFilters" class="secondary">Show all tools</button></div>
-      <p id="results" class="tool-results" role="status"></p><div id="recentTools" class="recent" aria-label="Recently opened tools" hidden></div><p id="personalStatus" class="small" role="status"></p>
-      <noscript><p class="empty-state">Enable JavaScript to use the interactive calendars and calculators.</p></noscript>
-    </section>
-  </div>
-  <aside class="right-rail" aria-label="Calendar and preferences">
-    <section id="calendar" class="calendar" aria-label="Gregorian calendar"><div class="print-title">Sarada Sutar</div><div class="rail-title"><i data-icon="calendar"></i>A moment to plan</div><div class="calhead"><button id="prev" aria-label="Previous month" class="icon-button"><i data-icon="left"></i></button><h2 id="month" aria-live="polite"></h2><button id="next" aria-label="Next month" class="icon-button"><i data-icon="right"></i></button></div><form class="cal-jump" id="jumpForm"><select id="jumpMonth" aria-label="Choose month"></select><input id="jumpYear" aria-label="Choose year" type="number" min="1900" max="2100" step="1" required><button>Go</button></form><div class="grid" id="days" role="group" aria-label="Calendar dates"></div><p id="monthStatus" class="calendar-status" role="status"></p><p id="dateCaption" class="caption"></p><div class="cal-actions"><button id="current" class="secondary">Today</button><button id="print">Print month</button></div><button id="shareMonth" class="share-month quiet-button">Copy month link</button><p class="calendar-note">Gregorian dates · Government holidays are in the collection below.</p></section>
-    <section class="rail-card"><div class="mini-icon"><i data-icon="book"></i></div><h3>A calendar you can keep.</h3><p>Find yearly government calendars and links to follow published holidays in Google Calendar.</p><a href="./govt-calendar.html">Open Govt Calendar →</a></section>
-    <details class="rail-card view-controls"><summary>Make yourself comfortable</summary><div class="options"><label for="textSize">Text size<select id="textSize"><option value="normal">Standard</option><option value="large">Larger</option></select></label><label><input id="contrast" type="checkbox"> Stronger contrast</label><label><input id="lessMotion" type="checkbox"> Reduce motion</label><button id="resetView">Reset appearance</button><small>Saved on this browser. Press / to find a tool.</small></div></details>
-  </aside>
-  <section class="government full-width" id="publicCalendars" aria-labelledby="govtTitle"><div class="sectionhead"><div><span class="eyebrow">Plan your year</span><h2 id="govtTitle">Government calendar collection</h2><p>Browse the compiled DoPT reference, then add its public feed to your calendar. Owner-published PDFs and jurisdiction links will appear below when connected.</p></div><i data-icon="book"></i></div><p><a href="./govt-calendar.html">Open the full Govt Calendar page →</a></p><div class="featured-feed" id="annualCard">
-    <div class="feed-head"><div><span class="eyebrow">Available now · 2026–27</span><h3>Central Government compulsory holidays</h3><p>14 listed occasions per year · Bengaluru reference · Independent compilation</p></div><span class="feed-badge">Free public calendar</span></div>
-    <div class="feed-actions"><button id="copyHolidayFeed" class="primary" type="button">Copy calendar subscription URL</button><a href="./central-government-holidays.ics" download>Download iCal file</a><button id="annualPrint" class="secondary" type="button">Print annual list</button></div>
-    <p class="feed-note">On a computer, paste the copied URL in Google Calendar → Other calendars → From URL. Subscription updates depend on Google's refresh timing. The downloaded file is a one-time import. The feed contains these 28 listed compulsory entries only; it excludes restricted holidays and locally selected 2027 dates. Verify your own office order and later changes.</p>
-    <label class="annual-select" for="annualYear">View annual list<select id="annualYear"><option value="2026">2026</option><option value="2027">2027</option></select></label><h4 id="annualPrintYear" class="annual-print-year"></h4><div id="annualList" class="annual-list" aria-live="polite"></div><p id="feedStatus" role="status" class="small"></p>
-  </div><div class="collection-filters" id="calendarFilters" hidden><label for="calendarYear">Year<select id="calendarYear"><option value="">All years</option></select></label><label for="calendarRegion">Jurisdiction<select id="calendarRegion"><option value="">All jurisdictions</option></select></label></div><div class="collection-empty" id="calendarEmpty"><i data-icon="calendar"></i><p id="calendarLoadStatus" role="status">Additional owner-published calendars will appear here when ready.</p></div><div id="calendarLinks"></div><p id="calendarActionStatus" class="small" role="status"></p><details class="collection-help"><summary>How do I add holidays to Google Calendar?</summary><p>Use a computer browser: in Google Calendar, choose Other calendars → Add → From URL, then paste the published calendar URL. Some links open a shared calendar directly; a raw iCal URL is offered here as a copy button. The owner must make the holiday calendar public. A PDF alone does not add holidays to your calendar. <a href="https://support.google.com/calendar/answer/37100" target="_blank" rel="noopener noreferrer">Google's instructions ↗</a></p><p>Odia dates and festival data will be added after source verification. They are not included in the Gregorian month view.</p></details></section>
-  <section class="official-resources full-width" id="officialResources" aria-labelledby="officialResourcesTitle">
-    <div class="sectionhead"><div><span class="eyebrow">Trusted starting points</span><h2 id="officialResourcesTitle">Official Government resources</h2><p>Use the issuing authority for current orders, eligibility, rates and statutory instructions. This website is an independent guide. Consult the issuing authority for official information.</p></div></div>
-    <div class="resource-grid">
-      <a class="resource-link" href="https://doe.gov.in/en/circulars" target="_blank" rel="noopener noreferrer"><strong>Department of Expenditure</strong><span>DA orders, pay matters and financial instructions ↗</span></a>
-      <a class="resource-link" href="https://doppw.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Department of Pension &amp; Pensioners’ Welfare</strong><span>Pension rules, retirement guidance and orders ↗</span></a>
-      <a class="resource-link" href="https://dopt.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Department of Personnel &amp; Training</strong><span>Service matters, leave and establishment rules ↗</span></a>
-      <a class="resource-link" href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Employees’ Provident Fund Organisation</strong><span>EPF, EPS and member services ↗</span></a>
-      <a class="resource-link" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer"><strong>Income Tax Department</strong><span>Tax rules, returns and official services ↗</span></a>
-      <a class="resource-link" href="https://npstrust.org.in/" target="_blank" rel="noopener noreferrer"><strong>NPS Trust</strong><span>National Pension System information ↗</span></a>
-      <a class="resource-link" href="./CENTRAL-GOVT-CALCULATOR-NOTES.md"><strong>Calculator formula notes</strong><span>Calculation methods, official references and limitations ↗</span></a>
-    </div>
-  </section>
-  <section class="about full-width" id="about"><div><span class="eyebrow">Made with purpose</span><h2>Useful tools. A welcoming home.</h2><p>I built this independent website to make calendars, calculators and everyday tools freely available.</p></div><div><h3>Your information stays yours.</h3><p>Calculator inputs are processed in this page and are not saved. Favourites, recent tool names, and appearance choices are stored only in this browser. When connected, the visitor counter records aggregate page views without collecting visitor names or email addresses. Hosting providers may process access logs.</p><button id="resetPersonal" class="quiet-button">Clear favourites &amp; recent tools</button><p id="resetStatus" class="small" role="status"></p></div></section>
-</main>
-<footer><span>Sarada Sutar · v2.3</span><div class="footer-links"><a href="https://github.com/saradasutar/in">GitHub</a><a href="./admin.html">Admin login</a><button id="noticeAdminOpen" class="quiet-button">Notice preview</button><a href="#main">Back to top ↑</a></div></footer>
-<dialog id="toolDialog" aria-labelledby="toolTitle" aria-describedby="toolIntro"><div class="dialog-header"><div><span class="eyebrow" id="toolCategory"></span><h2 id="toolTitle"></h2></div><button class="close icon-button" aria-label="Close tool"><i data-icon="close"></i></button></div><p id="toolIntro" class="dialog-intro"></p><form id="toolForm"><div id="toolFields" class="fields"></div><div id="textActions" class="text-actions" hidden><button type="button" data-text-action="upper">UPPERCASE</button><button type="button" data-text-action="lower">lowercase</button><button type="button" data-text-action="clean">Clean spacing</button><button type="button" id="undoText" disabled>Undo</button></div><div id="textCounts" class="text-counts" role="status" hidden></div><p id="toolError" class="tool-error" role="alert"></p><div class="tool-actions"><button id="calculate" class="primary">Calculate</button><button type="button" id="toolExample">Try an example</button><button type="button" id="toolClear" class="quiet-button">Clear</button></div></form><section id="resultBox" class="result-box" hidden><output id="toolResult" aria-live="polite" aria-label="Calculation result"></output><div class="result-actions"><small>Calculated on your device</small><button id="copyResult">Copy result</button></div></section><p id="toolHelp" class="tool-help"></p><div class="result-actions"><button id="shareTool" class="tool-share quiet-button">Copy tool link</button><small id="copyStatus" role="status"></small></div></dialog>
-<dialog id="noticeAdmin" aria-labelledby="noticeAdminTitle"><button class="close" type="button">Close</button><h2 id="noticeAdminTitle">Notice board &amp; quote</h2><p class="notice-help">Preview your changes here. Publishing requires your authorised GitHub account. Preview changes affect only this open page.</p><form id="noticeForm" class="notice-form"><label><input id="noticeEnabled" type="checkbox"> Show notice board</label><label>Heading<select id="noticeKind"><option>Notice</option><option>Quote of the day</option><option>Announcement</option></select></label><label>Message or quote<textarea id="noticeText" rows="3" maxlength="1000" required></textarea></label><label>Optional HTTPS link<input id="noticeLink" type="url" placeholder="https://example.com"></label><label>Scrolling speed<select id="noticeSpeed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select></label><div class="admin-actions"><button type="submit" class="primary">Preview changes</button><button id="noticePrepare" type="button">Prepare for publishing</button><button id="noticeRestore" type="button">Restore published</button></div></form><section id="noticePublish" hidden><p>Copy these settings, open the GitHub editor, replace the file contents and choose <strong>Commit changes</strong>. The public notice updates after the website deployment finishes.</p><label>Settings to publish<textarea id="noticeExport" rows="9" readonly></textarea></label><div class="admin-actions"><button id="noticeCopy" type="button">Copy settings</button><a href="https://github.com/saradasutar/in/edit/main/notice-board.json" target="_blank" rel="noopener noreferrer">Open GitHub editor ↗</a></div></section><p id="noticeStatus" role="status"></p></dialog>
-
-</body>
+<body><main><a href="/">Continue to the Sarada Sutar website</a></main></body>
 </html>
-
